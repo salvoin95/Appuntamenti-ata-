@@ -232,6 +232,20 @@ html.natale .board{background:linear-gradient(180deg,var(--board) 0%,#183f2f 100
 .tabbar .az:hover{background:var(--green);filter:brightness(1.1)}
 @media(max-width:380px){.tabbar button{font-size:12px}.tabbar button span{letter-spacing:-.02em}}
 main.band{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
+.gioco{border-radius:18px;padding:18px clamp(14px,3vw,24px);background:linear-gradient(160deg,light-dark(#fff3e6,#2a1c12),light-dark(#ffe9f1,#2a1420));border:1px solid light-dark(#f2cfa8,#5a3a22);text-align:center;overflow:hidden}
+.gioco h3{font:800 clamp(24px,5vw,32px)/1.1 Archivo,sans-serif;margin:0 0 4px}
+.gioco .gsub{margin:0 0 14px;color:var(--soft);font-size:15px}
+.wheelbox{position:relative;width:min(100%,340px);aspect-ratio:1;margin:0 auto}
+.wheelbox svg.wh{width:100%;height:100%;display:block;transform:rotate(0deg);transition:transform 4.2s cubic-bezier(.12,.72,.12,1)}
+.wheelbox .pin{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:34px;height:40px;z-index:2;filter:drop-shadow(0 2px 2px #0005)}
+.wheelbox .hub{position:absolute;left:50%;top:50%;width:62px;height:62px;transform:translate(-50%,-50%);border-radius:50%;border:0;background:#1f4d3a;color:#fff;font:800 15px Archivo,sans-serif;box-shadow:0 3px 8px #0005;cursor:pointer;z-index:2}
+.gbtns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+.verdetto{min-height:2.6em;margin:14px 0 0;font:800 clamp(20px,4.6vw,26px)/1.2 Archivo,sans-serif;color:light-dark(#b3261e,#ff8a80)}
+.verdetto small{display:block;font:400 15px "Atkinson Hyperlegible",sans-serif;color:var(--soft);margin-top:4px}
+.coriandoli{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.coriandoli i{position:absolute;top:-10px;width:8px;height:12px;border-radius:2px;animation:cori 1.8s ease-in forwards}
+@keyframes cori{to{transform:translateY(520px) rotate(540deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.wheelbox svg.wh{transition-duration:.3s}.coriandoli{display:none}}
 .next{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,44px);align-items:center}
 .sheet{width:clamp(150px,22vw,200px);background:var(--paper);color:var(--paperInk);border-radius:10px;overflow:hidden;box-shadow:0 10px 0 -4px #ffffff30,0 20px 0 -8px #ffffff18;text-align:center;position:relative}
 .sheet .mon{background:var(--red);color:#fff;font:800 20px/1 Archivo,sans-serif;padding:12px 0 10px;text-transform:capitalize}
@@ -310,6 +324,12 @@ input:focus,textarea:focus{outline:none;border-color:var(--green)}
     <details><summary><b>iPhone</b></summary><ol><li>Apri il link della pagina con <b>Safari</b> (se sei in WhatsApp, tocca i tre puntini o l'icona in basso e scegli “Apri in Safari”).</li><li>Tocca il quadrato con la freccia verso l'alto, in basso al centro.</li><li>Scorri e tocca <b>Aggiungi alla schermata Home</b>, poi <b>Aggiungi</b>.</li><li>Ora trovi l'icona tra le tue app: toccala per aprire la pagina.</li></ol></details>
     <details><summary><b>Android</b></summary><ol><li>Apri il link della pagina con <b>Chrome</b> (da WhatsApp: tocca i tre puntini in alto e “Apri in Chrome”).</li><li>Tocca i <b>tre puntini</b> in alto a destra.</li><li>Tocca <b>Aggiungi a schermata Home</b> (o “Installa app”), poi <b>Aggiungi</b>.</li><li>Ora trovi l'icona sulla schermata del telefono.</li></ol></details>
   </section>
+  <section class="sec" id="giocoSec"><div class="gioco" style="position:relative"><div class="coriandoli" id="cori"></div>
+    <h3>Oggi la colpa è di…?</h3><p class="gsub">Gira la ruota e scopri chi paga il caffè (solo per ridere!)</p>
+    <div class="wheelbox"><svg class="pin" viewBox="0 0 34 40" aria-hidden="true"><path d="M17 40L3 12a14 14 0 1 1 28 0z" fill="#d2382a"/><circle cx="17" cy="13" r="5" fill="#fff"/></svg><svg class="wh" id="wheel" viewBox="-160 -160 320 320" role="img" aria-label="Ruota con i nomi dei colleghi"></svg><button class="hub" id="spinHub" type="button">GIRA</button></div>
+    <p class="verdetto" id="verdetto" aria-live="polite"></p>
+    <div class="gbtns"><button class="btn" type="button" id="spinBtn">Gira la ruota</button><a class="btn wa" id="colpaWa" href="#" target="_blank" rel="noopener" hidden style="margin-top:0">Manda su WhatsApp</a></div>
+  </div></section>
   <section class="sec"><h3>Numeri utili</h3><div class="rub" id="rub"></div>
     <form class="cform" id="cf" hidden><label>Chi<input id="cNome" maxlength="60" placeholder="Es. Segreteria didattica" required></label><label>Numero o email<input id="cInfo" maxlength="80" placeholder="Es. 095 000000" required></label><button class="btn" type="submit">Aggiungi</button></form>
     <p class="msg" id="cMsg"></p>
@@ -699,6 +719,40 @@ function neveHtml(){ let x = 11, out = ""; const r = () => (x = x * 16807 % 2147
   for (let i = 0; i < 60; i++) out += '<i style="left:' + (r() * 100).toFixed(1) + '%;--s:' + (3 + r() * 5).toFixed(1) + 'px;--o:' + (0.45 + r() * 0.5).toFixed(2) + ';--d:' + (7 + r() * 8).toFixed(1) + 's;--w:-' + (r() * 15).toFixed(1) + 's;--x:' + Math.round(-30 + r() * 60) + 'px"></i>';
   return '<div class="snow" aria-hidden="true">' + out + '</div>'; }
 const AGRIFOGLIO = '<svg class="agrifoglio" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 22c-6-10-16-8-20-4 4 0 6 2 5 5 3-1 6 1 5 4 4-3 8-3 10-5z" fill="#1f7a3a"/><path d="M24 22c6-10 16-8 20-4-4 0-6 2-5 5-3-1-6 1-5 4-4-3-8-3-10-5z" fill="#2a8f47"/><circle cx="21" cy="24" r="4" fill="#d2382a"/><circle cx="27" cy="25" r="4" fill="#e04a3a"/><circle cx="24" cy="19.5" r="4" fill="#c62828"/></svg>';
+let ruotaGiri = 0, ruotaBusy = false;
+function nomiRuota(){ const n = turni && Array.isArray(turni.righe) ? turni.righe.map(r => String(r.nome || "").trim()).filter(Boolean) : []; return [...new Set(n)].slice(0, 16); }
+const RCOL = ["#d2382a","#1f6b4c","#f2a900","#2b5f86","#c2185b","#26904a","#ef7d00","#6a4fb3","#00897b","#8d6e63","#e64a19","#3949ab","#7cb342","#5e35b1","#00acc1","#f06292"];
+function disegnaRuota(){
+  const N = nomiRuota(); const w = $("wheel"); if (!w) return;
+  if (N.length < 2) { $("giocoSec").hidden = true; return; }
+  $("giocoSec").hidden = false;
+  const a = 2 * Math.PI / N.length; let g = "";
+  N.forEach((n, i) => { const a0 = -Math.PI / 2 + i * a - a / 2, a1 = a0 + a, r = 150;
+    const x0 = (r * Math.cos(a0)).toFixed(2), y0 = (r * Math.sin(a0)).toFixed(2), x1 = (r * Math.cos(a1)).toFixed(2), y1 = (r * Math.sin(a1)).toFixed(2);
+    g += '<path d="M0 0L' + x0 + ' ' + y0 + 'A150 150 0 0 1 ' + x1 + ' ' + y1 + 'Z" fill="' + RCOL[i % RCOL.length] + '" stroke="#fff" stroke-width="2"/>';
+    const am = (a0 + a1) / 2, deg = am * 180 / Math.PI;
+    g += '<text transform="rotate(' + deg.toFixed(2) + ') translate(140 0)" text-anchor="end" dominant-baseline="middle" fill="#fff" font-family="Archivo, sans-serif" font-weight="800" font-size="' + (N.length > 10 ? 12 : 14) + '">' + esc(n.length > 16 ? n.slice(0, 15) + "…" : n) + '</text>'; });
+  g += '<circle r="152" fill="none" stroke="#fff" stroke-width="6"/>';
+  w.innerHTML = g;
+}
+function coriandoli(){ const c = $("cori"); if (!c) return; let h = ""; for (let i = 0; i < 40; i++) h += '<i style="left:' + (Math.random() * 100).toFixed(1) + '%;background:' + RCOL[i % RCOL.length] + ';animation-delay:' + (Math.random() * .5).toFixed(2) + 's"></i>'; c.innerHTML = h; setTimeout(() => { c.innerHTML = ""; }, 2600); }
+function giraRuota(){
+  if (ruotaBusy) return; const N = nomiRuota(); if (N.length < 2) return;
+  ruotaBusy = true; $("verdetto").textContent = "La ruota gira…"; $("colpaWa").hidden = true;
+  const k = Math.floor(Math.random() * N.length), seg = 360 / N.length;
+  const jitter = (Math.random() - .5) * seg * .6;
+  const cur = ((ruotaGiri % 360) + 360) % 360;
+  const target = (360 - k * seg + jitter) % 360;
+  ruotaGiri += 360 * 5 + ((target - cur + 360) % 360);
+  $("wheel").style.transform = "rotate(" + ruotaGiri + "deg)";
+  const dur = matchMedia("(prefers-reduced-motion: reduce)").matches ? 350 : 4300;
+  setTimeout(() => {
+    const nome = N[k];
+    $("verdetto").innerHTML = "Oggi la colpa è di… " + esc(nome) + "!<small>È solo un gioco: nessuno si offenda 😄</small>";
+    $("colpaWa").href = wa("🎡 Ho girato la ruota: oggi la colpa è di… " + nome + "! 😄");
+    $("colpaWa").hidden = false; coriandoli(); ruotaBusy = false;
+  }, dur);
+}
 function saluto(){ const h = new Date().getHours(); return h < 13 ? "Buongiorno!" : h < 18 ? "Buon pomeriggio!" : "Buonasera!"; }
 function renderSplash(next){
   const t = today(), oggi = next.filter(a => diff(a.data) === 0), p = next.find(a => diff(a.data) > 0) || next[0];
@@ -755,6 +809,7 @@ function render(){
   renderMeteo();
   renderTurni();
   renderPom();
+  disegnaRuota();
   renderDomani(next);
   $("list").innerHTML = next.length ? group(next) : '<p class="msg">Nessun appuntamento in arrivo.</p>';
   $("pastBox").hidden = !past.length;
@@ -825,6 +880,7 @@ document.addEventListener("click", async e => {
   const cd = e.target.closest("[data-cdel]");
   if (cd) { if (cd.dataset.sure !== "1") { cd.dataset.sure = "1"; cd.textContent = "Sicuro?"; setTimeout(() => { cd.dataset.sure = ""; cd.textContent = "Togli"; }, 4000); return; }
     $("cMsg").textContent = "Salvataggio…"; const ok = await save(items, "", contatti.filter(c => c.id !== cd.dataset.cdel)); $("cMsg").textContent = ok ? "Numero tolto." : $("fMsg").textContent; return; }
+  if (e.target.closest("#spinBtn") || e.target.closest("#spinHub")) { giraRuota(); return; }
   if (e.target.closest("#chatOpen")) { apriChat(); return; }
   const go = e.target.closest("[data-go]");
   if (go) { const k = go.dataset.go; if (k === "top") window.scrollTo({ top: 0, behavior: "smooth" }); else { const el = $(k); if (el) { const sec = el.closest("section") || el; if (sec.hidden) { $("tuSec").scrollIntoView({ behavior: "smooth" }); } else sec.scrollIntoView({ behavior: "smooth", block: "start" }); } } return; }
