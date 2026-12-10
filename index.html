@@ -305,6 +305,12 @@ input:focus,textarea:focus{outline:none;border-color:var(--green)}
 </div></header>
 
 <main class="band"><div class="wrap">
+  <section class="sec" id="giocoSec"><div class="gioco" style="position:relative"><div class="coriandoli" id="cori"></div>
+    <h3>Oggi la colpa è di…?</h3><p class="gsub">Gira la ruota e scopri chi paga il caffè (solo per ridere!)</p>
+    <div class="wheelbox"><svg class="pin" viewBox="0 0 34 40" aria-hidden="true"><path d="M17 40L3 12a14 14 0 1 1 28 0z" fill="#d2382a"/><circle cx="17" cy="13" r="5" fill="#fff"/></svg><svg class="wh" id="wheel" viewBox="-160 -160 320 320" role="img" aria-label="Ruota con i nomi dei colleghi"></svg><button class="hub" id="spinHub" type="button">GIRA</button></div>
+    <p class="verdetto" id="verdetto" aria-live="polite"></p>
+    <div class="gbtns"><button class="btn" type="button" id="spinBtn">Gira la ruota</button><a class="btn wa" id="colpaWa" href="#" target="_blank" rel="noopener" hidden style="margin-top:0">Manda su WhatsApp</a></div>
+  </div></section>
   <section class="dom" id="domSec"><h3 id="domT">Domani a scuola</h3><div id="domList"></div></section>
   <section class="sec" id="ataSec" hidden><h3>Per il personale ATA <span class="small">scadenze e giornate da coprire</span></h3><div class="atabox" id="ataList"></div></section>
   <section class="sec" id="tuSec" hidden><h3>Turni ATA della settimana <span class="small" id="tuSub"></span></h3><div class="tabs" id="tuTabs" role="tablist"></div><div id="tuList"></div><div class="tleg">In arancione i turni del pomeriggio.</div><div class="tnote" id="tuNote"></div></section>
@@ -324,12 +330,6 @@ input:focus,textarea:focus{outline:none;border-color:var(--green)}
     <details><summary><b>iPhone</b></summary><ol><li>Apri il link della pagina con <b>Safari</b> (se sei in WhatsApp, tocca i tre puntini o l'icona in basso e scegli “Apri in Safari”).</li><li>Tocca il quadrato con la freccia verso l'alto, in basso al centro.</li><li>Scorri e tocca <b>Aggiungi alla schermata Home</b>, poi <b>Aggiungi</b>.</li><li>Ora trovi l'icona tra le tue app: toccala per aprire la pagina.</li></ol></details>
     <details><summary><b>Android</b></summary><ol><li>Apri il link della pagina con <b>Chrome</b> (da WhatsApp: tocca i tre puntini in alto e “Apri in Chrome”).</li><li>Tocca i <b>tre puntini</b> in alto a destra.</li><li>Tocca <b>Aggiungi a schermata Home</b> (o “Installa app”), poi <b>Aggiungi</b>.</li><li>Ora trovi l'icona sulla schermata del telefono.</li></ol></details>
   </section>
-  <section class="sec" id="giocoSec"><div class="gioco" style="position:relative"><div class="coriandoli" id="cori"></div>
-    <h3>Oggi la colpa è di…?</h3><p class="gsub">Gira la ruota e scopri chi paga il caffè (solo per ridere!)</p>
-    <div class="wheelbox"><svg class="pin" viewBox="0 0 34 40" aria-hidden="true"><path d="M17 40L3 12a14 14 0 1 1 28 0z" fill="#d2382a"/><circle cx="17" cy="13" r="5" fill="#fff"/></svg><svg class="wh" id="wheel" viewBox="-160 -160 320 320" role="img" aria-label="Ruota con i nomi dei colleghi"></svg><button class="hub" id="spinHub" type="button">GIRA</button></div>
-    <p class="verdetto" id="verdetto" aria-live="polite"></p>
-    <div class="gbtns"><button class="btn" type="button" id="spinBtn">Gira la ruota</button><a class="btn wa" id="colpaWa" href="#" target="_blank" rel="noopener" hidden style="margin-top:0">Manda su WhatsApp</a></div>
-  </div></section>
   <section class="sec"><h3>Numeri utili</h3><div class="rub" id="rub"></div>
     <form class="cform" id="cf" hidden><label>Chi<input id="cNome" maxlength="60" placeholder="Es. Segreteria didattica" required></label><label>Numero o email<input id="cInfo" maxlength="80" placeholder="Es. 095 000000" required></label><button class="btn" type="submit">Aggiungi</button></form>
     <p class="msg" id="cMsg"></p>
