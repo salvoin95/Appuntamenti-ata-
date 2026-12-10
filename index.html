@@ -1,0 +1,845 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Appuntamenti del personale ATA e altre circolari 2026-2027</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style id="css">
+/* VOICE everyday work tool for ATA staff who are not tech-savvy: calm, big, obvious
+   IDEA the school noticeboard with a tear-off desk calendar pinned to it
+   PICTURE the next appointment as a large tear-off calendar sheet on a green board
+   COLOUR board green #1f4d3a, paper white, ink near-black, red #d2382a for "oggi"
+   TYPE Archivo 800 display + Atkinson Hyperlegible text (made for legibility)
+   LAYOUT green band: title then sheet + details side by side; phone: stacked. List below with big hanging dates */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111613);--ink:light-dark(#141a16,#eef2ee);--soft:light-dark(#5a655e,#a8b4ac);--line:light-dark(#dde3de,#2b3530);--board:light-dark(#1f4d3a,#163a2c);--paper:light-dark(#ffffff,#f4f1ea);--paperInk:#141a16;--red:light-dark(#d2382a,#ff6b5c);--tint:light-dark(#eef4f0,#18221d);--green:light-dark(#1f6b4c,#6fcf9f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1000px;margin:0 auto}
+.board{background:var(--board);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(24px,4vw,48px))}
+h1{font:800 clamp(28px,4.4vw,44px)/1.08 Archivo,sans-serif;letter-spacing:-.02em;margin:0 0 6px}
+.sub{margin:0 0 26px;color:#cfe3d8;font-size:17px}
+.car{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.car::-webkit-scrollbar{display:none}
+.car:focus-visible{outline:3px solid #fff;outline-offset:4px;border-radius:8px}
+.slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;padding:2px 4px 24px 2px}
+.carbar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:4px}
+.arrow{width:48px;height:48px;border-radius:50%;border:2px solid #ffffff80;background:transparent;color:#fff;font-size:28px;line-height:1;cursor:pointer}
+.arrow:hover{background:#ffffff1a}.arrow:disabled{opacity:.3;cursor:default}
+.count{font-weight:700;color:#fff;min-width:5.5em;text-align:center;font-variant-numeric:tabular-nums}
+.hint{color:#cfe3d8;font-size:15px}
+@media(prefers-reduced-motion:reduce){.car{scroll-behavior:auto}}
+.count-down{display:inline-block;margin:0 0 22px;padding:8px 14px;border-radius:10px;background:#ffffff1f;color:#fff;font-weight:700;font-size:17px}
+.count-down b{font:800 22px Archivo,sans-serif;color:#fff3c4}
+.sec{margin-bottom:34px}
+.sec h3 .small{font:400 16px "Atkinson Hyperlegible",sans-serif;color:var(--soft);margin-left:6px}
+.mini{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}
+.mini .md{font:800 17px Archivo,sans-serif;white-space:nowrap;color:var(--green)}
+.mini .mt{font-weight:700;font-size:18px;line-height:1.3}
+.mini .mi{grid-column:2;color:var(--soft);font-size:16px;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+@media(max-width:600px){.mini{grid-template-columns:1fr}.mini .mi{grid-column:1}}
+.atabox{background:light-dark(#fff8dc,#2a2410);border:1px solid light-dark(#f0dc8a,#5a4a14);border-radius:16px;padding:6px clamp(14px,3vw,22px) 10px}
+.atabox .mini{border-color:light-dark(#f0dc8a,#4a3d12)}
+.atabox .md{color:light-dark(#8a5a00,#ffd36b)}
+.newbox .md{color:var(--red)}
+.cbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn.cal{background:#fff;color:var(--board)}
+.cbtns .btn.wa{margin-top:0}
+a.circ{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.rub{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}
+.card{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--tint);display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.card .cn{font-weight:700;font-size:16px;color:var(--soft)}
+.card .ci{font:800 20px Archivo,sans-serif;overflow-wrap:anywhere}
+.card .ci a{color:var(--green);text-decoration:none}
+.cform{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px;margin-top:14px;align-items:end}
+@media(max-width:600px){.cform{grid-template-columns:1fr}}
+.splash{position:fixed;inset:0;z-index:50;overflow-y:auto;background:radial-gradient(120% 80% at 50% 0%,#2b6a50 0%,var(--board) 55%,#12301f 100%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px;padding:calc(env(safe-area-inset-top,0px) + 28px) max(6vw,16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 28px) max(6vw,16px,env(safe-area-inset-left,0px));transition:opacity .35s ease,transform .35s ease}
+.splash>*{flex-shrink:0}
+.splash{justify-content:safe center}
+.splash.out{opacity:0;transform:scale(1.03);pointer-events:none}
+.splash .school{font-size:15px;color:#cfe3d8;line-height:1.4;max-width:34em}
+.splash .school b{display:block;color:#fff;font:800 18px Archivo,sans-serif;letter-spacing:.01em;margin-bottom:2px}
+.splash h1{font-size:clamp(30px,6.5vw,52px);max-width:15em;margin:0}
+.splash .hello{font:800 clamp(22px,4vw,28px) Archivo,sans-serif;color:#fff3c4;margin:0}
+.shead{display:flex;align-items:center;gap:clamp(14px,4vw,24px);width:min(100%,560px);text-align:left}
+.splash .sheet{width:clamp(104px,28vw,130px);flex-shrink:0}
+.splash .sheet .mon{font-size:16px;padding:9px 0 8px}
+.splash .sheet::before{top:35px}
+.splash .sheet .day{font-size:clamp(54px,15vw,68px);padding:8px 0 0}
+.splash .sheet .wd{font-size:15px;padding-bottom:10px}
+.stext{min-width:0}
+.stext .hello{font-size:20px;margin:0 0 4px}
+.stext h1{font-size:clamp(21px,5.6vw,28px);line-height:1.15;margin:0;max-width:none}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;width:min(100%,560px)}
+.tile{background:#ffffff17;border:1px solid #ffffff30;border-radius:14px;padding:12px 12px 14px;text-align:left}
+.tile .k{font-size:14px;color:#cfe3d8;font-weight:700}
+.tile .v{font:800 20px/1.2 Archivo,sans-serif;margin-top:4px}
+.tile .s{font-size:14px;color:#cfe3d8;margin-top:4px}
+.enter{min-height:56px;padding:12px 28px;border-radius:14px;border:0;background:#fff;color:var(--board);font:800 19px Archivo,sans-serif;cursor:pointer;box-shadow:0 6px 0 #0000002e}
+.enter:active{transform:translateY(2px);box-shadow:0 4px 0 #0000002e}
+.swx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:min(100%,560px)}
+.swd{background:#ffffff17;border:1px solid #ffffff30;border-radius:14px;padding:10px 6px 12px}
+.swd .g{font-weight:700;font-size:15px;text-transform:capitalize}
+.swd svg:not(.mi2){width:56px;height:48px;display:block;margin:4px auto}
+.swd .c{font-size:13px;color:#cfe3d8;margin-bottom:4px}
+.swd .r{display:flex;align-items:center;justify-content:center;gap:2px;font-weight:700;font-size:15px;margin-top:3px;white-space:nowrap}
+.swd .r span{color:#cfe3d8;font-weight:400}
+.swd .mi2{width:17px;height:17px;color:#fff}
+.swd .mi2 path[fill="#1d5fae"]{fill:#8cc4ff}
+.swd svg:not(.mi2) path[stroke="#1d5fae"]{stroke:#8cc4ff}
+.salert{width:min(100%,560px);border-radius:10px;padding:8px 12px;font-weight:700;font-size:15px;color:#1a1a1a}
+.salert.al-verde{background:#bfe8cf}.salert.al-gialla{background:#f2c400}.salert.al-arancione{background:#ef7d00;color:#fff}.salert.al-rossa{background:#c62828;color:#fff}
+.rain{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.rain i{position:absolute;top:-12%;width:2px;height:var(--h,70px);border-radius:2px;background:linear-gradient(to bottom,#ffffff00,#cfe7ffcc);animation:cade var(--d,1s) linear infinite;animation-delay:var(--w,0s)}
+@keyframes cade{to{transform:translateY(125vh)}}
+.splash.piove{background:radial-gradient(120% 80% at 50% 0%,#3d5a66 0%,#24414a 55%,#14262c 100%)}
+.splash>*:not(.rain):not(.flash):not(.bolt){position:relative;z-index:1}
+svg .goc{animation:goccia 1.1s linear infinite}
+svg .goc2{animation:goccia 1.1s linear infinite .55s}
+@keyframes goccia{0%{transform:translateY(-3px);opacity:0}30%{opacity:1}100%{transform:translateY(5px);opacity:0}}
+.flash{position:fixed;inset:0;pointer-events:none;z-index:0;background:#eef4ff;opacity:0;animation:lampo 7s infinite}
+.bolt{position:fixed;pointer-events:none;z-index:0;width:clamp(70px,14vw,130px);opacity:0;filter:drop-shadow(0 0 12px #fff8c0);animation:lampo 7s infinite}
+.bolt.b1{top:2%;left:6%}
+.bolt.b2{top:6%;right:5%;animation-delay:3.4s;transform:scaleX(-1)}
+@keyframes lampo{0%,86%{opacity:0}87%{opacity:.9}88%{opacity:.1}90%{opacity:.7}92%,100%{opacity:0}}
+.flash{animation-name:lampoBg}
+@keyframes lampoBg{0%,86%{opacity:0}87%{opacity:.35}88%{opacity:.05}90%{opacity:.25}92%,100%{opacity:0}}
+.splash.temporale{background:radial-gradient(120% 80% at 50% 0%,#3a4250 0%,#232a36 55%,#12161e 100%)}
+svg .ful{animation:fulmine 2.4s infinite}
+@keyframes fulmine{0%,70%{opacity:1}74%{opacity:.2}78%{opacity:1}82%{opacity:.3}86%,100%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.flash,.bolt{display:none}svg .ful{animation:none}}
+@media(prefers-reduced-motion:reduce){.rain{display:none}svg .goc,svg .goc2{animation:none}}
+.splash .tip{font-size:14px;color:#cfe3d8}
+@media(max-width:600px){.tiles{grid-template-columns:1fr}.tile{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;gap:2px 10px}.tile .v{font-size:18px;text-align:right;margin-top:0}.tile .s{grid-column:1/-1;text-align:left}}
+@media(prefers-reduced-motion:reduce){.splash{transition:none}}
+.sheetbg{position:fixed;inset:0;z-index:60;background:#0008;display:flex;align-items:flex-end;justify-content:center;padding:16px}
+.calsheet{width:min(100%,460px);background:var(--bg);color:var(--ink);border-radius:20px;padding:20px 18px calc(18px + env(safe-area-inset-bottom,0px));box-shadow:0 10px 40px #0006}
+.calsheet h4{font:800 22px Archivo,sans-serif;margin:0 0 4px}
+.calsheet .sub2{color:var(--soft);font-size:15px;margin:0 0 14px}
+.opt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;text-align:left;padding:14px 16px;margin-bottom:10px;border-radius:14px;border:2px solid var(--line);background:var(--tint);color:var(--ink);font:700 18px "Atkinson Hyperlegible",sans-serif;cursor:pointer}
+.opt span{font-weight:400;font-size:15px;color:var(--soft)}
+.opt:hover,.opt:focus-visible{border-color:var(--green);outline:none}
+.opt:disabled{opacity:.5;cursor:default}
+.opt.sel{border-color:var(--green)}
+.remember{display:flex;flex-direction:row;align-items:center;gap:10px;font-weight:400;font-size:16px;margin:4px 0 12px}
+.remember input{width:22px;height:22px}
+.calmsg{color:var(--red);font-size:15px;min-height:1em;margin:0 0 8px}
+.mycal{background:none;border:0;color:var(--green);font:700 15px "Atkinson Hyperlegible",sans-serif;text-decoration:underline;cursor:pointer;padding:6px 0}
+.alert{display:flex;gap:12px;align-items:flex-start;border-radius:14px;padding:12px 16px;margin-bottom:14px;border:2px solid}
+.alert .lv{font:800 15px Archivo,sans-serif;padding:4px 10px;border-radius:8px;white-space:nowrap;flex-shrink:0}
+@media(max-width:600px){.alert{flex-direction:column;gap:8px}}
+.alert p{margin:0;font-size:16px}.alert a{color:inherit;font-weight:700}
+.al-nd{border-color:var(--line);background:var(--tint)}.al-nd .lv{background:var(--soft);color:#fff}
+.al-verde{border-color:#2e8b57;background:light-dark(#eaf6ef,#13261b)}.al-verde .lv{background:#2e8b57;color:#fff}
+.al-gialla{border-color:#e0b000;background:light-dark(#fff8d6,#2a2408)}.al-gialla .lv{background:#f2c400;color:#3a2e00}
+.al-arancione{border-color:#e07000;background:light-dark(#fff0e0,#2d1a08)}.al-arancione .lv{background:#ef7d00;color:#fff}
+.al-rossa{border-color:#c62828;background:light-dark(#fdecea,#2d0f0f)}.al-rossa .lv{background:#c62828;color:#fff}
+.wx{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:thin}
+.wxd{flex:0 0 clamp(118px,13vw,132px);scroll-snap-align:start;border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--tint);text-align:center}
+.wxd.oggi{border:2px solid var(--green)}
+.wxd .g{font-weight:700;font-size:15px;text-transform:capitalize}
+.wxd svg:not(.mi2){width:52px;height:44px;display:block;margin:6px auto}
+.wxd .t{font:800 20px Archivo,sans-serif}.wxd .t span{color:var(--soft);font-weight:700;font-size:16px}
+.wxd .pr{margin-top:8px;font-size:14px;color:var(--soft)}
+.wxd .pr b{display:block;font:800 22px Archivo,sans-serif;color:light-dark(#1d5fae,#7fb5ff)}
+.wxd .bar2{height:6px;border-radius:3px;background:var(--line);margin-top:4px;overflow:hidden}.wxd .bar2 i{display:block;height:100%;background:light-dark(#1d5fae,#7fb5ff)}
+.wxd .vt{margin-top:6px;font-size:13px;color:var(--soft)}
+.mi2{width:18px;height:18px;flex-shrink:0;vertical-align:-3px;margin-right:3px}
+.wxd .rw .t{white-space:nowrap}
+.wxd .cl{font-size:14px;font-weight:700;margin-top:-2px}
+.wxd .rw{display:flex;align-items:center;justify-content:center;gap:2px;margin-top:6px;font-size:15px}
+.wxd .rw.p{font:800 20px Archivo,sans-serif;color:light-dark(#1d5fae,#7fb5ff)}
+.wxd .rw.p .mi2{width:20px;height:20px}
+.wxnote{font-size:14px;color:var(--soft);margin-top:8px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px}
+.tab{flex:0 0 auto;min-height:44px;padding:6px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px "Atkinson Hyperlegible",sans-serif;cursor:pointer;text-transform:capitalize}
+.tab.on{background:var(--green);border-color:var(--green);color:#fff}
+.trow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line)}
+.trow .tn{font-weight:700;font-size:18px}.trow .tr{color:var(--soft);font-size:15px}
+.trow .th{font:800 18px Archivo,sans-serif;text-align:right;max-width:13em}
+.trow{grid-template-columns:minmax(0,1fr) minmax(0,auto)}
+main.band{padding-bottom:96px}
+.trow .th.pm{color:light-dark(#8a4b00,#ffb74d)}.trow .th.off{color:var(--soft);font:400 16px "Atkinson Hyperlegible",sans-serif}
+.tleg{font-size:14px;color:var(--soft);margin-top:8px}
+.tnote{font-size:15px;color:var(--soft);margin-top:8px}
+.dom{border-radius:16px;padding:14px clamp(14px,3vw,22px);background:light-dark(#eef3ff,#151c2b);border:1px solid light-dark(#c9d6f5,#2b3a5a);margin-bottom:34px}
+.dom h3{margin-bottom:6px}
+.dom .none{color:var(--soft);font-size:17px}
+.howto details{border:1px solid var(--line);border-radius:14px;padding:6px 16px;background:var(--tint);margin-bottom:10px}
+.howto summary{font-size:17px;color:var(--ink)}
+.howto ol{margin:4px 0 12px;padding-left:22px;font-size:16px;line-height:1.6}
+.aplus{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:40;min-width:56px;min-height:56px;border-radius:50%;border:0;background:var(--green);color:#fff;font:800 20px Archivo,sans-serif;box-shadow:0 4px 14px #0004;cursor:pointer}
+html.big body{zoom:1.22}
+@supports not (zoom:1){html.big{font-size:120%}}
+.salert.al-nd{background:#ffffff26;color:#fff}
+.pom{border:2px solid light-dark(#e0a050,#7a5420);border-radius:16px;padding:14px clamp(14px,3vw,22px);background:light-dark(#fff6ea,#231a0e)}
+.pday{padding:12px 0;border-bottom:1px solid light-dark(#efd5b0,#4a3618)}
+.pday:last-of-type{border-bottom:0}
+.phead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px}
+.phead .pd{font:800 19px Archivo,sans-serif;text-transform:capitalize}
+.phead .pf{font:800 17px Archivo,sans-serif;color:light-dark(#8a4b00,#ffb74d);white-space:nowrap}
+.pit{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;margin-top:8px}
+.pit .po{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pit .pt{font-weight:700}.pit .pl{grid-column:2;color:var(--soft);font-size:15px}
+.pit .ext{display:inline-block;font-size:13px;font-weight:700;border-radius:6px;padding:0 6px;margin-left:6px;background:var(--soft);color:#fff;vertical-align:1px}
+.psett{margin-top:14px;padding-top:12px;border-top:2px dashed light-dark(#efd5b0,#4a3618)}
+.psett h4{font:800 17px Archivo,sans-serif;margin:0 0 4px}
+.enter2{min-height:48px;padding:10px 20px;border-radius:14px;border:2px solid #ffffff90;background:transparent;color:#fff;font:700 17px Archivo,sans-serif;cursor:pointer;margin-top:-6px}
+.chatbtn{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:40;min-height:56px;padding:0 18px 0 14px;border-radius:28px;border:0;background:var(--board);color:#fff;font:800 17px Archivo,sans-serif;box-shadow:0 4px 14px #0004;cursor:pointer;display:flex;align-items:center;gap:8px}
+.chatbtn svg{width:24px;height:24px}
+.chatbg{position:fixed;inset:0;z-index:55;background:#0007;display:flex;align-items:flex-end;justify-content:center}
+.chat{width:min(100%,560px);height:min(86vh,720px);background:var(--bg);color:var(--ink);border-radius:20px 20px 0 0;display:flex;flex-direction:column;box-shadow:0 -6px 30px #0005;padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(min-width:700px){.chatbg{align-items:center}.chat{border-radius:20px;height:min(80vh,720px)}}
+.chathead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.chathead h4{font:800 20px Archivo,sans-serif;margin:0}.chathead p{margin:0;font-size:14px;color:var(--soft)}
+.chatlog{flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.msgb{max-width:88%;padding:10px 14px;border-radius:16px;font-size:17px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+.msgb.me{align-self:flex-end;background:var(--green);color:#fff;border-bottom-right-radius:4px}
+.msgb.bot{align-self:flex-start;background:var(--tint);border:1px solid var(--line);border-bottom-left-radius:4px}
+.msgb.wait{color:var(--soft);font-style:italic}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:0 16px 10px}
+.chip{flex:0 0 auto;min-height:40px;padding:6px 12px;border-radius:20px;border:1px solid var(--line);background:var(--tint);color:var(--ink);font:700 15px "Atkinson Hyperlegible",sans-serif;cursor:pointer}
+.chatform{display:flex;gap:8px;padding:10px 16px 14px;border-top:1px solid var(--line)}
+.chatform input{flex:1}
+.chatform .btn{min-height:48px}
+.chatnote{font-size:13px;color:var(--soft);padding:0 16px 8px}
+.santo{margin:6px 0 0;font-size:15px;color:#cfe3d8;line-height:1.35}
+.santo b{color:#fff;font-weight:700}
+.santo-h{margin:-14px 0 22px;font-size:16px;color:#cfe3d8}.santo-h b{color:#fff}
+.next{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,44px);align-items:center}
+.sheet{width:clamp(150px,22vw,200px);background:var(--paper);color:var(--paperInk);border-radius:10px;overflow:hidden;box-shadow:0 10px 0 -4px #ffffff30,0 20px 0 -8px #ffffff18;text-align:center;position:relative}
+.sheet .mon{background:var(--red);color:#fff;font:800 20px/1 Archivo,sans-serif;padding:12px 0 10px;text-transform:capitalize}
+.sheet .day{font:800 clamp(72px,10vw,104px)/1 Archivo,sans-serif;letter-spacing:-.04em;padding:10px 0 2px}
+.sheet .wd{font-weight:700;font-size:18px;padding-bottom:14px;text-transform:capitalize}
+.sheet::before{content:"";position:absolute;left:0;right:0;top:44px;height:8px;background:radial-gradient(circle,#00000030 2.5px,transparent 3px) 0 0/16px 8px repeat-x}
+.when{display:inline-block;background:#fff;color:var(--board);font-weight:700;border-radius:99px;padding:4px 14px;margin-bottom:10px}
+.when.today{background:var(--red);color:#fff}
+.next h2{font:800 clamp(26px,3.6vw,38px)/1.1 Archivo,sans-serif;letter-spacing:-.01em;margin:0 0 10px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:19px;color:#e6f1ea}
+.meta b{color:#fff}
+.note{margin:10px 0 0;color:#cfe3d8}
+.cls{margin-top:10px;font-size:17px;color:#fff;line-height:1.4}.cls b{color:#fff3c4}
+.icl{margin-top:4px;font-size:16px;line-height:1.4}.icl b{color:var(--green)}
+.ata{margin-top:8px;padding:8px 12px;border-radius:10px;background:#fff3c4;color:#4a3800;font-weight:700;font-size:16px;line-height:1.4}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:10px 18px;border-radius:12px;border:2px solid transparent;font:700 17px "Atkinson Hyperlegible",sans-serif;text-decoration:none;cursor:pointer;background:var(--green);color:#fff}
+.btn:hover{filter:brightness(1.08)}.btn:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.btn.wa{background:#25d366;color:#0b2a17;margin-top:18px}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.small{min-height:40px;padding:6px 12px;font-size:15px}
+.btn.danger{background:transparent;color:var(--red);border-color:var(--line)}
+.empty{background:#ffffff14;border:2px dashed #ffffff55;border-radius:14px;padding:22px;font-size:19px}
+h3{font:800 26px/1.1 Archivo,sans-serif;margin:0 0 14px;letter-spacing:-.01em}
+.bar{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:18px}
+.month{font:800 20px Archivo,sans-serif;text-transform:capitalize;color:var(--green);margin:26px 0 6px;padding-bottom:6px;border-bottom:3px solid var(--green)}
+.row{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:16px;align-items:start;padding:16px 0;border-bottom:1px solid var(--line)}
+.d{text-align:center;line-height:1}
+.d .n{font:800 40px Archivo,sans-serif}
+.d .w{font-size:15px;color:var(--soft);text-transform:capitalize;margin-top:4px}
+.row.is-today .d .n{color:var(--red)}
+.t{font-weight:700;font-size:20px;line-height:1.3}
+.i{color:var(--soft);font-size:16px;margin-top:2px}
+.tag{display:inline-block;font-size:14px;font-weight:700;border-radius:6px;padding:1px 8px;margin-left:8px;vertical-align:2px;background:var(--red);color:#fff}
+.acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+details{margin-top:28px}summary{cursor:pointer;font-weight:700;color:var(--soft);min-height:44px;display:flex;align-items:center}
+.past .row{opacity:.6}
+.panel{background:var(--tint);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,26px)}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}
+label{display:grid;gap:4px;font-weight:700;font-size:16px}
+label.full{grid-column:1/-1}
+input,textarea{font:16px "Atkinson Hyperlegible",sans-serif;padding:11px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+input:focus,textarea:focus{outline:none;border-color:var(--green)}
+.formacts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.msg{color:var(--soft);font-size:15px}
+.status{color:#cfe3d8;font-size:15px;margin-top:14px}
+@media(max-width:600px){.next{grid-template-columns:1fr}.sheet{margin:0 auto 4px}form{grid-template-columns:1fr}.row{grid-template-columns:60px minmax(0,1fr)}.acts{grid-column:2;justify-content:flex-start}.d .n{font-size:34px}}
+</style>
+
+<template id="tpl"><div class="sheetbg" id="calBg" hidden><div class="calsheet" role="dialog" aria-modal="true" aria-labelledby="calT"><h4 id="calT">In quale calendario?</h4><p class="sub2" id="calSub">Scegli dove salvare gli appuntamenti.</p><div id="calOpts"></div><label class="remember" id="remW"><input type="checkbox" id="calRem" checked> Ricorda la mia scelta</label><p class="calmsg" id="calMsg"></p><button class="btn ghost" type="button" id="calClose">Annulla</button></div></div><div class="splash" id="splash" role="dialog" aria-label="Benvenuto" hidden></div>
+<header class="band board"><div class="wrap">
+  <h1>Appuntamenti del personale ATA e altre circolari 2026-2027</h1>
+  <p class="sub">Tutte le date delle circolari, in un posto solo.</p>
+  <p class="santo-h" id="santoH" hidden></p>
+  <div class="count-down" id="cd" hidden></div>
+  <div id="hero"><div class="empty">Sto caricando gli appuntamenti…</div></div>
+  <div class="status" id="status"></div>
+</div></header>
+
+<main class="band"><div class="wrap">
+  <section class="dom" id="domSec"><h3 id="domT">Domani a scuola</h3><div id="domList"></div></section>
+  <section class="sec" id="ataSec" hidden><h3>Per il personale ATA <span class="small">scadenze e giornate da coprire</span></h3><div class="atabox" id="ataList"></div></section>
+  <section class="sec" id="tuSec" hidden><h3>Turni ATA della settimana <span class="small" id="tuSub"></span></h3><div class="tabs" id="tuTabs" role="tablist"></div><div id="tuList"></div><div class="tleg">In arancione i turni del pomeriggio.</div><div class="tnote" id="tuNote"></div></section>
+  <section class="sec" id="pomSec"><h3>Pomeriggi a scuola <span class="small">per chi organizza i turni</span></h3><div class="pom"><div id="pomList"></div><div class="psett"><h4>Attività di ogni settimana</h4><div id="pomSett"></div></div></div>
+    <div style="margin-top:12px"><a class="btn wa" id="pomWa" href="#" target="_blank" rel="noopener" style="margin-top:0">Manda i pomeriggi su WhatsApp</a></div></section>
+  <section class="sec" id="wxSec" hidden><h3>Meteo ad Acireale <span class="small">probabilità di pioggia in %</span></h3><div id="alertBox"></div><div class="wx" id="wx" tabindex="0" aria-label="Previsioni dei prossimi giorni"></div><div class="wxnote" id="wxNote"></div></section>
+  <section class="sec" id="newSec" hidden><h3>Novità della settimana <span class="small">dalle ultime circolari</span></h3><div class="newbox" id="newList"></div></section>
+  <div class="bar">
+    <h3 style="margin:0">Prossimi appuntamenti</h3>
+    <a class="btn ghost" id="weekBtn" href="#" hidden>Invia la settimana su WhatsApp</a>
+  </div>
+  <button class="mycal" id="myCal" type="button">Scegli il tuo calendario</button>
+  <div id="list"></div>
+  <details class="past" id="pastBox" hidden><summary id="pastSum">Appuntamenti passati</summary><div id="past"></div></details>
+
+  <section class="sec howto" style="margin-top:40px"><h3>Mettila sul telefono come un'app</h3>
+    <details><summary><b>iPhone</b></summary><ol><li>Apri il link della pagina con <b>Safari</b> (se sei in WhatsApp, tocca i tre puntini o l'icona in basso e scegli “Apri in Safari”).</li><li>Tocca il quadrato con la freccia verso l'alto, in basso al centro.</li><li>Scorri e tocca <b>Aggiungi alla schermata Home</b>, poi <b>Aggiungi</b>.</li><li>Ora trovi l'icona tra le tue app: toccala per aprire la pagina.</li></ol></details>
+    <details><summary><b>Android</b></summary><ol><li>Apri il link della pagina con <b>Chrome</b> (da WhatsApp: tocca i tre puntini in alto e “Apri in Chrome”).</li><li>Tocca i <b>tre puntini</b> in alto a destra.</li><li>Tocca <b>Aggiungi a schermata Home</b> (o “Installa app”), poi <b>Aggiungi</b>.</li><li>Ora trovi l'icona sulla schermata del telefono.</li></ol></details>
+  </section>
+  <section class="sec"><h3>Numeri utili</h3><div class="rub" id="rub"></div>
+    <form class="cform" id="cf" hidden><label>Chi<input id="cNome" maxlength="60" placeholder="Es. Segreteria didattica" required></label><label>Numero o email<input id="cInfo" maxlength="80" placeholder="Es. 095 000000" required></label><button class="btn" type="submit">Aggiungi</button></form>
+    <p class="msg" id="cMsg"></p>
+  </section>
+
+  <section class="panel" id="admin" hidden style="margin-top:36px">
+    <h3 id="formTitle">Aggiungi un appuntamento</h3>
+    <form id="f">
+      <label>Data<input id="fData" type="date" required></label>
+      <label>Ora (facoltativa)<input id="fOra" type="time"></label>
+      <label class="full">Cosa<input id="fTitolo" required maxlength="140" placeholder="Es. Collegio dei docenti"></label>
+      <label>Dove<input id="fLuogo" maxlength="80" placeholder="Es. Aula magna"></label>
+      <label>Circolare n.<input id="fCirc" maxlength="20" placeholder="Es. 45"></label>
+      <label class="full">Classi coinvolte<input id="fClassi" maxlength="160" placeholder="Es. Classi III del Classico e V dello Scientifico"></label>
+      <label class="full">Note per i colleghi<textarea id="fNote" rows="2" maxlength="300" placeholder="Es. Aprire la palestra alle 14:30"></textarea></label>
+      <div class="formacts"><button class="btn" type="submit" id="fSave">Salva appuntamento</button><button class="btn ghost" type="button" id="fCancel" hidden>Annulla modifica</button><span class="msg" id="fMsg"></span></div>
+    </form>
+  </section>
+</div></main>
+<button class="chatbtn" id="chatOpen" type="button" aria-label="Fai una domanda all'assistente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="9" cy="10.5" r="1.2" fill="currentColor"/><circle cx="12" cy="10.5" r="1.2" fill="currentColor"/><circle cx="15" cy="10.5" r="1.2" fill="currentColor"/></svg>Chiedi</button>
+<div class="chatbg" id="chatBg" hidden><div class="chat" role="dialog" aria-modal="true" aria-labelledby="chatT">
+  <div class="chathead"><div><h4 id="chatT">Assistente della scuola</h4><p id="chatMode">Chiedimi di appuntamenti, turni, meteo e numeri utili</p></div><button class="btn ghost small" type="button" id="chatClose">Chiudi</button></div>
+  <div class="chatlog" id="chatLog" aria-live="polite"></div>
+  <div class="chips" id="chatChips"></div>
+  <div class="chatnote">Risponde solo con le informazioni di questa pagina. Per le cose importanti controlla sempre la circolare.</div>
+  <form class="chatform" id="chatForm"><input id="chatIn" maxlength="300" placeholder="Scrivi una domanda…" autocomplete="off" aria-label="La tua domanda"><button class="btn" type="submit" id="chatSend">Invia</button></form>
+</div></div>
+<button class="aplus" id="aplus" type="button" aria-pressed="false" aria-label="Ingrandisci il testo">A+</button></template>
+<div id="app"></div>
+
+<script type="application/json" id="data">[{"id": "c000", "data": "2026-11-17", "ora": "14:30", "titolo": "Eco-Day (lista studentesca Eco)", "luogo": "Liceo Classico Acireale", "circolare": "152", "note": "Fino alle 17:00.", "classi": "Studenti interessati del Classico e dello Scientifico"}, {"id": "c001", "data": "2026-11-27", "ora": "", "titolo": "Camminata alle Chiazzette e visita a Santa Maria la Scala", "luogo": "", "circolare": "171", "note": "Outdoor education."}, {"id": "c002", "data": "2026-11-28", "ora": "", "titolo": "Una giornata da liceale (orientamento)", "luogo": "Liceo Classico Acireale", "circolare": "184", "note": ""}, {"id": "c003", "data": "2026-11-28", "ora": "", "titolo": "Incontro “Raccontare e capire San Francesco d'Assisi”", "luogo": "Liceo Classico Acireale", "circolare": "178", "note": ""}, {"id": "c004", "data": "2026-12-02", "ora": "09:15", "titolo": "Orientamento Geologia – Università di Catania", "luogo": "Classico 9:15, Scientifico 11:00", "circolare": "159", "note": "", "classi": "Classi III del Liceo Classico e classi V del Liceo Scientifico"}, {"id": "c005", "data": "2026-12-03", "ora": "", "titolo": "Giornata internazionale delle persone con disabilità", "luogo": "", "circolare": "181", "note": ""}, {"id": "c006", "data": "2026-12-04", "ora": "10:15", "titolo": "Giochi Matematici – finale d'istituto", "luogo": "", "circolare": "192", "note": "", "aggiunto": "2026-12-01", "classi": "Studenti qualificati delle prime tre classi, Classico e Scientifico"}, {"id": "c007", "data": "2026-12-04", "ora": "15:00", "titolo": "Riunione NIV (RAV, PdM, PTOF)", "luogo": "Liceo Classico Acireale", "circolare": "190", "note": "", "aggiunto": "2026-11-30", "classi": "Nessuna classe: riunione del gruppo di valutazione (NIV)"}, {"id": "c008", "data": "2026-12-04", "ora": "15:00", "titolo": "Corso di primo soccorso CRI (FSL) – inizio", "luogo": "Liceo Classico Acireale", "circolare": "183", "note": "20 ore, calendario concordato con i partecipanti.", "classi": "Iscritti delle classi I, II, III del Classico e III, IV, V dello Scientifico"}, {"id": "c009", "data": "2026-12-07", "ora": "", "titolo": "Scuola chiusa: ponte del 7 dicembre e Immacolata", "luogo": "", "circolare": "194", "note": "Lunedì 7 è un ponte: scuola chiusa. Martedì 8 è festa. Si riprende mercoledì 9 dicembre.", "ata": "Personale ATA: comunicare come si copre la giornata, scegliendo tra ferie vecchie, ferie nuove o giorni di recupero.", "aggiunto": "2026-12-02", "classi": "Tutta la scuola: lezioni e uffici chiusi"}, {"id": "c010", "data": "2026-12-10", "ora": "15:00", "titolo": "Band musicale del Gulli e Pennisi (FSL)", "luogo": "Aula Magna, Liceo Classico", "circolare": "168", "note": "Fino alle 18:00. Ultimo incontro giovedì 17 dicembre.", "classi": "Iscritti (max 24) delle classi I, II, III del Classico e III, IV, V dello Scientifico"}, {"id": "c011", "data": "2026-12-10", "ora": "15:00", "titolo": "Avviamento alla lingua greca (scuole medie)", "luogo": "Liceo Classico Acireale", "circolare": "164", "note": "Fino alle 16:00.", "classi": "Nessuna classe del liceo: alunni di terza media in visita"}, {"id": "c012", "data": "2026-12-11", "ora": "08:30", "titolo": "Osservatorio Sismico: laboratori con UniCT e INGV", "luogo": "Laboratori di informatica", "circolare": "204", "note": "Fino alle 13:00.", "aggiunto": "2026-12-04", "classi": "Classe 3D del Liceo Classico"}, {"id": "c013", "data": "2026-12-11", "ora": "14:45", "titolo": "Cantiamo il greco (FSL) – primo incontro", "luogo": "", "circolare": "191", "note": "Fino alle 16:45, poi ogni venerdì. Iscrizioni entro il 9 dicembre.", "aggiunto": "2026-11-30", "classi": "Studenti iscritti del Liceo Classico"}, {"id": "c014", "data": "2026-12-11", "ora": "15:00", "titolo": "Primo soccorso CRI (FSL)", "luogo": "Liceo Classico Acireale", "circolare": "156", "note": "Fino alle 17:00. Altri incontri: 16, 18 e 21 dicembre.", "classi": "Iscritti delle classi II del Classico e IV dello Scientifico"}, {"id": "c015", "data": "2026-12-11", "ora": "", "titolo": "Riunione NIV a distanza: verifica RAV, PdM, PTOF", "luogo": "Online", "circolare": "143", "note": "Data da confermare con comunicazione.", "classi": "Nessuna classe: riunione del gruppo di valutazione (NIV)"}, {"id": "c016", "data": "2026-12-11", "ora": "18:30", "titolo": "Notte delle Scienze – VI edizione", "luogo": "Teatro L. Sciascia, Aci Bonaccorsi", "circolare": "146", "note": "Fino alle 21:00. Aperta a famiglie e personale.", "classi": "Aperta a tutti: studenti, famiglie e personale"}, {"id": "c017", "data": "2026-12-14", "ora": "09:00", "titolo": "Incontro con la Polizia di Stato (cyberbullismo)", "luogo": "Aula Magna", "circolare": "201", "note": "Fino alle 11:05. Le classi 1ALS e 1BLS entrano alle 8:15 nella sede di Acireale.", "aggiunto": "2026-12-03", "classi": "5ALC, 5BLC, 5CLC, 5DLC e 1ALS (9:00–10:00); 4ALC, 4BLC, 4CLC, 4DLC e 1BLS (10:05–11:05)"}, {"id": "c018", "data": "2026-12-14", "ora": "15:00", "titolo": "Incontri scuola-famiglia – Liceo Classico", "luogo": "Liceo Classico Acireale", "circolare": "209", "note": "Fino alle 18:00. Altri incontri il 15, 16 e 17 dicembre.", "classi": "4BLC e 5BLC (15:00–16:00), 1BLC e 3BLC (16:00–17:00), 2BLC (17:00–18:00)", "aggiunto": "2026-12-09"}, {"id": "c019", "data": "2026-12-14", "ora": "14:30", "titolo": "Autodifesa personale (Piano Estate) – primo incontro", "luogo": "Palestra, Liceo Classico", "circolare": "189", "note": "Fino alle 16:30. Poi il lunedì da gennaio.", "aggiunto": "2026-11-30", "classi": "Studenti iscritti del Classico e dello Scientifico"}, {"id": "c020", "data": "2026-12-14", "ora": "14:30", "titolo": "Archivio storico della scuola (FSL)", "luogo": "Lab. informatica 2° piano, Liceo Classico", "circolare": "148", "note": "Fino alle 16:30. Ogni lunedì.", "classi": "Iscritti delle classi I, II, III del Classico e III, IV, V dello Scientifico"}, {"id": "c021", "data": "2026-12-15", "ora": "10:00", "titolo": "OrientaSicilia – classi quinte", "luogo": "SiciliaFiera, Misterbianco", "circolare": "175", "note": "", "classi": "Classi III del Liceo Classico e classi V del Liceo Scientifico"}, {"id": "c022", "data": "2026-12-16", "ora": "15:00", "titolo": "Primo soccorso CRI (FSL)", "luogo": "Liceo Classico Acireale", "circolare": "156", "note": "Fino alle 17:00.", "classi": "Iscritti delle classi II del Classico e IV dello Scientifico"}, {"id": "c023", "data": "2026-12-17", "ora": "15:00", "titolo": "Band musicale (FSL) – ultimo incontro", "luogo": "Aula Magna, Liceo Classico", "circolare": "168", "note": "Fino alle 18:00.", "classi": "Iscritti delle classi I, II, III del Classico e III, IV, V dello Scientifico"}, {"id": "c024", "data": "2026-12-18", "ora": "", "titolo": "Sciopero generale", "luogo": "", "circolare": "196", "note": "Chi aderisce lo dichiara via email entro sabato 12 dicembre alle 14:00.", "aggiunto": "2026-12-02", "classi": "Tutta la scuola: possibili variazioni dell'orario in tutte le classi"}, {"id": "c025", "data": "2026-12-18", "ora": "15:00", "titolo": "Primo soccorso CRI (FSL)", "luogo": "Liceo Classico Acireale", "circolare": "156", "note": "Fino alle 17:00.", "classi": "Iscritti delle classi II del Classico e IV dello Scientifico"}, {"id": "c026", "data": "2026-12-21", "ora": "", "titolo": "Collegio dei docenti (PTOF)", "luogo": "", "circolare": "Piano annuale", "note": "", "classi": "Nessuna classe: riguarda i docenti"}, {"id": "c027", "data": "2026-12-21", "ora": "15:00", "titolo": "Primo soccorso CRI (FSL) – ultimo incontro", "luogo": "Liceo Classico Acireale", "circolare": "156", "note": "Fino alle 17:00.", "classi": "Iscritti delle classi II del Classico e IV dello Scientifico"}, {"id": "c028", "data": "2026-12-22", "ora": "", "titolo": "Lezioni fino alla terza ora", "luogo": "", "circolare": "Calendario", "note": "", "classi": "Tutte le classi del Classico e dello Scientifico"}, {"id": "c029", "data": "2026-12-23", "ora": "", "titolo": "Vacanze di Natale", "luogo": "", "circolare": "Calendario", "note": "Dal 23 dicembre al 7 gennaio.", "classi": "Tutte le classi del Classico e dello Scientifico"}, {"id": "c030", "data": "2027-01-04", "ora": "", "titolo": "Registro Argo solo con SPID o CIE", "luogo": "", "circolare": "197", "note": "Da questo giorno si entra solo con SPID o carta d'identità elettronica.", "aggiunto": "2026-12-02", "tipo": "scadenza", "classi": "Nessuna classe in particolare: docenti, personale ATA, genitori e studenti"}, {"id": "c031", "data": "2027-01-08", "ora": "", "titolo": "Riprendono le lezioni", "luogo": "", "circolare": "Calendario", "note": "", "classi": "Tutte le classi del Classico e dello Scientifico"}, {"id": "c032", "data": "2027-01-30", "ora": "", "titolo": "Fine del primo quadrimestre", "luogo": "", "circolare": "Piano annuale", "note": "", "classi": "Tutte le classi del Classico e dello Scientifico"}, {"id": "c033", "data": "2027-02-01", "ora": "", "titolo": "Scrutini del primo quadrimestre", "luogo": "", "circolare": "Piano annuale", "note": "1-4 febbraio, 11, 12 e 15 febbraio.", "classi": "Tutte le classi del Classico e dello Scientifico"}, {"id": "c034", "data": "2027-02-08", "ora": "", "titolo": "Lunedì di Carnevale: niente lezioni", "luogo": "", "circolare": "Calendario", "note": "Martedì 9 febbraio niente lezioni al Liceo Scientifico.", "classi": "Tutte le classi (martedì 9 solo lo Scientifico)"}, {"id": "c035", "data": "2027-02-19", "ora": "", "titolo": "Collegio dei docenti", "luogo": "", "circolare": "Piano annuale", "note": "", "classi": "Nessuna classe: riguarda i docenti"}, {"id": "c036", "data": "2027-03-02", "ora": "", "titolo": "Philosophy Festival in Grecia – primo turno", "luogo": "Grecia", "circolare": "198", "note": "Dal 2 al 7 marzo. Secondo turno dal 12 al 17 marzo.", "aggiunto": "2026-12-02", "classi": "Classi II del Liceo Classico"}, {"id": "c037", "data": "2027-03-05", "ora": "", "titolo": "Giochi Matematici – finale di area", "luogo": "", "circolare": "192", "note": "5 e 6 marzo.", "aggiunto": "2026-12-01", "classi": "Studenti ammessi alla finale di area"}, {"id": "c038", "data": "2027-03-12", "ora": "", "titolo": "Consigli di classe", "luogo": "", "circolare": "Piano annuale", "note": "Dal 12 al 22 marzo.", "classi": "Tutte le classi del Classico e dello Scientifico"}, {"id": "c039", "data": "2027-03-25", "ora": "", "titolo": "Vacanze di Pasqua", "luogo": "", "circolare": "Calendario", "note": "Dal 25 al 30 marzo.", "classi": "Tutte le classi del Classico e dello Scientifico"}, {"id": "c040", "data": "2027-04-05", "ora": "", "titolo": "Incontri scuola-famiglia", "luogo": "", "circolare": "Piano annuale", "note": "Dal 5 al 9 aprile.", "classi": "Genitori di tutte le classi"}, {"id": "c041", "data": "2027-04-23", "ora": "", "titolo": "Manifestazione Kairos – spettacolo “Cantiamo il greco”", "luogo": "", "circolare": "191", "note": "", "aggiunto": "2026-11-30", "classi": "Studenti iscritti del Liceo Classico"}, {"id": "c042", "data": "2027-04-27", "ora": "", "titolo": "Dipartimenti disciplinari (libri di testo)", "luogo": "", "circolare": "Piano annuale", "note": "", "classi": "Nessuna classe: riguarda i docenti"}, {"id": "c043", "data": "2027-05-03", "ora": "", "titolo": "Consigli di classe", "luogo": "", "circolare": "Piano annuale", "note": "Dal 3 all'11 maggio.", "classi": "Tutte le classi del Classico e dello Scientifico"}, {"id": "c044", "data": "2027-05-17", "ora": "", "titolo": "Campo scuola multisport e nautico (FSL)", "luogo": "", "circolare": "182", "note": "Dal 17 al 21 maggio, oppure dal 24 al 28 maggio.", "classi": "Classi III e IV del Liceo Scientifico"}, {"id": "c045", "data": "2027-05-18", "ora": "", "titolo": "Collegio dei docenti (libri di testo)", "luogo": "", "circolare": "Piano annuale", "note": "", "classi": "Nessuna classe: riguarda i docenti"}, {"id": "c046", "data": "2027-05-20", "ora": "", "titolo": "Esami preliminari dei candidati esterni", "luogo": "", "circolare": "Piano annuale", "note": "Dal 20 al 27 maggio.", "classi": "Nessuna classe: candidati esterni"}, {"id": "c047", "data": "2027-06-09", "ora": "", "titolo": "Ultimo giorno di lezione (solo prime due ore)", "luogo": "", "circolare": "Calendario", "note": "Scrutini finali dal 9 al 12 giugno.", "classi": "Tutte le classi del Classico e dello Scientifico"}, {"id": "c048", "data": "2027-06-15", "ora": "", "titolo": "Collegio dei docenti", "luogo": "", "circolare": "Piano annuale", "note": "", "classi": "Nessuna classe: riguarda i docenti"}, {"id": "c049", "data": "2027-06-16", "ora": "", "titolo": "Maturità: prima prova scritta", "luogo": "", "circolare": "Piano annuale", "note": "Seconda prova giovedì 17 giugno.", "classi": "Classi III del Liceo Classico e classi V del Liceo Scientifico"}, {"id": "c051", "data": "2027-07-26", "ora": "", "titolo": "Festa del Santo Patrono", "luogo": "", "circolare": "Piano annuale", "note": "", "classi": "Tutte le classi del Classico e dello Scientifico"}, {"id": "c052", "data": "2027-08-23", "ora": "", "titolo": "Esami di idoneità e integrativi", "luogo": "", "circolare": "Piano annuale", "note": "Dal 23 al 31 agosto.", "classi": "Nessuna classe: candidati agli esami"}, {"id": "k00", "data": "2026-12-24", "ora": "", "titolo": "Scuola chiusa (prefestivo)", "luogo": "", "circolare": "Calendario", "note": "Vigilia di Natale.", "ata": "Personale ATA: comunicare come si copre la giornata, scegliendo tra ferie vecchie, ferie nuove o giorni di recupero.", "classi": "Tutta la scuola: lezioni e uffici chiusi"}, {"id": "k01", "data": "2026-12-31", "ora": "", "titolo": "Scuola chiusa (prefestivo)", "luogo": "", "circolare": "Calendario", "note": "Vigilia di Capodanno.", "ata": "Personale ATA: comunicare come si copre la giornata, scegliendo tra ferie vecchie, ferie nuove o giorni di recupero.", "classi": "Tutta la scuola: lezioni e uffici chiusi"}, {"id": "k02", "data": "2027-01-05", "ora": "", "titolo": "Scuola chiusa (prefestivo)", "luogo": "", "circolare": "Calendario", "note": "Vigilia dell'Epifania.", "ata": "Personale ATA: comunicare come si copre la giornata, scegliendo tra ferie vecchie, ferie nuove o giorni di recupero.", "classi": "Tutta la scuola: lezioni e uffici chiusi"}, {"id": "k03", "data": "2027-03-27", "ora": "", "titolo": "Scuola chiusa (vigilia di Pasqua)", "luogo": "", "circolare": "Calendario", "note": "", "ata": "Personale ATA: comunicare come si copre la giornata, scegliendo tra ferie vecchie, ferie nuove o giorni di recupero.", "classi": "Tutta la scuola: lezioni e uffici chiusi"}, {"id": "k04", "data": "2027-07-17", "ora": "", "titolo": "Scuola chiusa (chiusura estiva)", "luogo": "", "circolare": "Calendario", "note": "", "ata": "Personale ATA: comunicare come si copre la giornata, scegliendo tra ferie vecchie, ferie nuove o giorni di recupero.", "classi": "Tutta la scuola: lezioni e uffici chiusi"}, {"id": "k05", "data": "2027-07-24", "ora": "", "titolo": "Scuola chiusa (chiusura estiva)", "luogo": "", "circolare": "Calendario", "note": "", "ata": "Personale ATA: comunicare come si copre la giornata, scegliendo tra ferie vecchie, ferie nuove o giorni di recupero.", "classi": "Tutta la scuola: lezioni e uffici chiusi"}, {"id": "k06", "data": "2027-07-31", "ora": "", "titolo": "Scuola chiusa (chiusura estiva)", "luogo": "", "circolare": "Calendario", "note": "", "ata": "Personale ATA: comunicare come si copre la giornata, scegliendo tra ferie vecchie, ferie nuove o giorni di recupero.", "classi": "Tutta la scuola: lezioni e uffici chiusi"}, {"id": "k07", "data": "2027-08-07", "ora": "", "titolo": "Scuola chiusa (chiusura estiva)", "luogo": "", "circolare": "Calendario", "note": "", "ata": "Personale ATA: comunicare come si copre la giornata, scegliendo tra ferie vecchie, ferie nuove o giorni di recupero.", "classi": "Tutta la scuola: lezioni e uffici chiusi"}, {"id": "k08", "data": "2027-08-14", "ora": "", "titolo": "Scuola chiusa (prefestivo)", "luogo": "", "circolare": "Calendario", "note": "Vigilia di Ferragosto.", "ata": "Personale ATA: comunicare come si copre la giornata, scegliendo tra ferie vecchie, ferie nuove o giorni di recupero.", "classi": "Tutta la scuola: lezioni e uffici chiusi"}, {"id": "k09", "data": "2027-08-21", "ora": "", "titolo": "Scuola chiusa (chiusura estiva)", "luogo": "", "circolare": "Calendario", "note": "", "ata": "Personale ATA: comunicare come si copre la giornata, scegliendo tra ferie vecchie, ferie nuove o giorni di recupero.", "classi": "Tutta la scuola: lezioni e uffici chiusi"}, {"id": "s001", "data": "2026-12-12", "ora": "14:00", "titolo": "Dichiarare se si aderisce allo sciopero del 18 dicembre", "luogo": "", "circolare": "196", "note": "Volontariamente, via email a CTIS044007@istruzione.it.", "tipo": "scadenza", "aggiunto": "2026-12-02", "classi": "Nessuna classe: riguarda docenti e personale ATA"}, {"id": "g00", "data": "2026-12-17", "ora": "15:00", "titolo": "Avviamento alla lingua greca (scuole medie)", "luogo": "Liceo Classico Acireale", "circolare": "164", "note": "Fino alle 16:00.", "classi": "Nessuna classe del liceo: alunni di terza media in visita"}, {"id": "g01", "data": "2027-01-14", "ora": "15:00", "titolo": "Avviamento alla lingua greca (scuole medie)", "luogo": "Liceo Classico Acireale", "circolare": "164", "note": "Fino alle 16:00.", "classi": "Nessuna classe del liceo: alunni di terza media in visita"}, {"id": "g02", "data": "2027-01-21", "ora": "15:00", "titolo": "Avviamento alla lingua greca (scuole medie)", "luogo": "Liceo Classico Acireale", "circolare": "164", "note": "Fino alle 16:00.", "classi": "Nessuna classe del liceo: alunni di terza media in visita"}, {"id": "w20261209tel", "data": "2026-12-09", "ora": "09:00", "titolo": "Violenza di genere: incontri con Telefono Arcobaleno", "luogo": "Cappella, Liceo Scientifico Aci Bonaccorsi", "circolare": "205", "note": "Fino alle 13:00. Educazione civica.", "classi": "Liceo Scientifico: classi I (9:00–10:00), classi II (10:00–11:00), classi IV e V (11:00–13:00)", "aggiunto": "2026-12-05"}, {"id": "w20261217tel", "data": "2026-12-17", "ora": "09:00", "titolo": "Violenza di genere: incontri con Telefono Arcobaleno", "luogo": "Aula Magna, Liceo Classico", "circolare": "205", "note": "Fino alle 12:15. Educazione civica.", "classi": "Liceo Classico: classi I (9:00–10:00), classi V (10:05–11:05), classi I (11:15–12:15)", "aggiunto": "2026-12-05"}, {"id": "w20261218tel", "data": "2026-12-18", "ora": "09:00", "titolo": "Violenza di genere: incontri con Telefono Arcobaleno", "luogo": "Aula Magna, Liceo Classico", "circolare": "205", "note": "Fino alle 13:15. Educazione civica.", "classi": "Liceo Classico: classi II (9:00–11:00), classi III (11:15–13:15)", "aggiunto": "2026-12-05"}, {"id": "w20261215sf", "data": "2026-12-15", "ora": "15:00", "titolo": "Incontri scuola-famiglia – Liceo Classico", "luogo": "Liceo Classico Acireale", "circolare": "209", "note": "Fino alle 19:00.", "classi": "3DLC e 2ELC (15:00–16:00), 2DLC, 2CLC e 3CLC (16:00–17:00), 3ALC, 1CLC e 3ELC (17:00–18:00), 1ALC e 2ALC (18:00–19:00)", "aggiunto": "2026-12-09"}, {"id": "w20261216sf", "data": "2026-12-16", "ora": "15:00", "titolo": "Incontri scuola-famiglia – Liceo Scientifico", "luogo": "Liceo Scientifico Aci Bonaccorsi", "circolare": "209", "note": "Fino alle 19:00.", "classi": "5ALS (15:00–16:00), 4BLS (16:00–17:00), 1ALS e 3BLS (17:00–18:00), 1CLS (18:00–19:00)", "aggiunto": "2026-12-09"}, {"id": "w20261217sfc", "data": "2026-12-17", "ora": "15:00", "titolo": "Incontri scuola-famiglia – Liceo Classico", "luogo": "Liceo Classico Acireale", "circolare": "209", "note": "Fino alle 18:00.", "classi": "4ALC e 4CLC (15:00–16:00), 5ALC e 5CLC (16:00–17:00), 4DLC e 5DLC (17:00–18:00)", "aggiunto": "2026-12-09"}, {"id": "w20261217sfs", "data": "2026-12-17", "ora": "15:00", "titolo": "Incontri scuola-famiglia – Liceo Scientifico", "luogo": "Liceo Scientifico Aci Bonaccorsi", "circolare": "209", "note": "Fino alle 19:00.", "classi": "1BLS (15:00–16:00), 2BLS e 3ALS (16:00–17:00), 1DLS e 4ALS (17:00–18:00), 2ALS (18:00–19:00)", "aggiunto": "2026-12-09"}, {"id": "w20261216ferie", "data": "2026-12-16", "ora": "", "titolo": "Personale ATA: domanda di ferie per Natale", "luogo": "", "circolare": "208", "note": "Ultimo giorno per presentarla, come indicato dalla DSGA. Usare prima le ferie vecchie (2025/26), poi i riposi compensativi, poi le ferie nuove (2026/27).", "tipo": "scadenza", "classi": "Nessuna classe: riguarda il personale ATA", "aggiunto": "2026-12-09"}, {"id": "w20261221astro", "data": "2026-12-21", "ora": "11:00", "titolo": "Campionati di Astronomia – gara d'istituto", "luogo": "Liceo Scientifico Aci Bonaccorsi", "circolare": "211", "note": "Prova di 45 minuti, 30 domande a risposta multipla.", "classi": "Studenti iscritti di tutte le classi del Liceo Scientifico", "aggiunto": "2026-12-09"}, {"id": "w20270225astro", "data": "2027-02-25", "ora": "14:30", "titolo": "Campionati di Astronomia – gara interregionale", "luogo": "Da comunicare", "circolare": "211", "note": "Solo per gli studenti ammessi.", "classi": "Studenti del Liceo Scientifico ammessi alla gara interregionale", "aggiunto": "2026-12-09"}, {"id": "w20270503astro", "data": "2027-05-03", "ora": "", "titolo": "Campionati di Astronomia – finale nazionale", "luogo": "Asiago e Gallio (VI)", "circolare": "211", "note": "Dal 3 al 6 maggio. Solo per gli studenti ammessi.", "classi": "Studenti del Liceo Scientifico ammessi alla finale", "aggiunto": "2026-12-09"}]</script>
+<script type="application/json" id="contatti">[{"id": "k1", "nome": "Centralino della scuola", "info": "095 6136040"}, {"id": "k2", "nome": "Secondo numero della scuola", "info": "095 6136068"}, {"id": "k3", "nome": "Email della scuola", "info": "ctis044007@istruzione.it"}, {"id": "k4", "nome": "PEC della scuola", "info": "ctis044007@pec.istruzione.it"}, {"id": "k5", "nome": "DSGA – Sig.ra Annamaria Tringali", "info": "Tramite il centralino"}, {"id": "k6", "nome": "Sito della scuola", "info": "https://gulliepennisi.edu.it"}]</script>
+<script type="application/json" id="meteo">{"luogo": "Acireale", "aggiornato": "2026-12-10", "giorni": [{"data": "2026-12-10", "max": 16.0, "min": 9.0, "pioggia": 35, "cielo": "partly_cloudy", "raffiche": 19}, {"data": "2026-12-11", "max": 15.5, "min": 9.0, "pioggia": 15, "cielo": "cloudy", "raffiche": 27}, {"data": "2026-12-12", "max": 16.5, "min": 9.5, "pioggia": 30, "cielo": "drizzle", "raffiche": 24}, {"data": "2026-12-13", "max": 14.8, "min": 9.5, "pioggia": 15, "cielo": "cloudy", "raffiche": 19}, {"data": "2026-12-14", "max": 16.4, "min": 10.9, "pioggia": 40, "cielo": "drizzle", "raffiche": 27}, {"data": "2026-12-15", "max": 14.9, "min": 9.7, "pioggia": 15, "cielo": "clear", "raffiche": 34}, {"data": "2026-12-16", "max": 14.4, "min": 7.8, "pioggia": 0, "cielo": "clear", "raffiche": 24}, {"data": "2026-12-17", "max": 14.7, "min": 7.9, "pioggia": 10, "cielo": "cloudy", "raffiche": 21}], "allerta": {"livello": "nd", "testo": "Non ho trovato avvisi della Protezione Civile per oggi. Controlla sempre l'avviso ufficiale.", "fonte": "https://www.protezionecivilesicilia.it", "data": "2026-12-10"}}</script>
+<script type="application/json" id="turni">{"titolo": "Collaboratori scolastici", "settimana": "dal 09 dicembre al 12 dicembre 2026", "inizio": "2026-12-09", "fine": "2026-12-12", "inviato": "2026-12-05", "giorni": ["2026-12-09", "2026-12-10", "2026-12-11", "2026-12-12"], "righe": [{"reparto": "Modulo", "nome": "Indelicato S.", "turni": ["7:30/13:30", "12:00/18:00", "7:30/13:30", "7:30/13:30"]}, {"reparto": "Piano terra C", "nome": "Calabretta M.", "turni": ["7:30/13:30", "8:30/14:30", "12:00/18:00", "8:00/14:00"]}, {"reparto": "Piano terra", "nome": "Coco Noemi", "turni": ["7:30/8:30 e 13:30/14:30", "7:30/8:30 e 13:30/14:30", "7:30/8:30 e 13:30/14:30", "7:30/8:30 e 13:00/14:00"]}, {"reparto": "Piano terra", "nome": "Cocuzza M.", "turni": ["12:00/18:00", "Non in servizio", "8:30/14:30", "8:30/14:30"]}, {"reparto": "Piano terra", "nome": "Musmarra M.", "turni": ["9:00/13:00", "9:00/13:00", "9:00/13:00", "9:00/13:00"]}, {"reparto": "Palestra", "nome": "Leotta S.", "turni": ["7:30/13:30", "12:00/18:00", "7:30/13:30", "7:30/13:30"]}, {"reparto": "Piano primo", "nome": "Caltabiano D.", "turni": ["7:30/13:30", "7:30/13:30", "7:30/13:30", "7:30/13:30"]}, {"reparto": "Piano primo", "nome": "Musmeci S.", "turni": ["12:00/18:00", "7:30/13:30", "7:30/13:30", "7:30/13:30"]}, {"reparto": "Piano secondo", "nome": "Longo L.", "turni": ["7:30/13:30", "7:30/13:30", "7:30/13:30", "7:30/13:30"]}, {"reparto": "Piano secondo", "nome": "Fazio R.", "turni": ["8:00/14:00", "8:00/14:00", "12:00/18:00", "8:00/14:00"]}], "note": "I prolungamenti per le classi che escono alla 6ª ora vanno nella banca ore. Aci Bonaccorsi: due volte a settimana due collaboratori, a turno, fanno un'ora di straordinario per la pulizia della palestra."}</script>
+<script type="application/json" id="settimanali">[{"giorno": "Lunedì", "orario": "14:30–16:30", "titolo": "Archivio storico della scuola (FSL)", "luogo": "Lab. informatica 2° piano, Liceo Classico", "circolare": "148", "note": "Ogni lunedì fino a 30 ore."}, {"giorno": "Lunedì", "orario": "14:30–16:30", "titolo": "Autodifesa personale (Piano Estate)", "luogo": "Palestra, Liceo Classico", "circolare": "189", "note": "Da gennaio, ogni lunedì."}, {"giorno": "Martedì", "orario": "13:15–14:15", "titolo": "Potenziamento di lingua e cultura greca", "luogo": "Liceo Classico", "circolare": "163", "note": "Ogni martedì."}, {"giorno": "Venerdì", "orario": "14:45–16:45", "titolo": "Cantiamo il greco (FSL)", "luogo": "Liceo Classico", "circolare": "191", "note": "Di norma ogni venerdì, secondo il calendario dei referenti."}]</script>
+<script type="application/json" id="santi">{"2026-12-10": "Beata Vergine Maria di Loreto", "2026-12-11": "San Damaso I, papa", "2026-12-12": "Beata Vergine Maria di Guadalupe", "2026-12-13": "Santa Lucia, vergine e martire", "2026-12-14": "San Giovanni della Croce", "2026-12-15": "San Valeriano, vescovo e martire", "2026-12-16": "San Davide re e Santa Adelaide", "2026-12-17": "San Daniele, profeta"}</script>
+<script id="main">
+{
+const tpl = document.getElementById("tpl");
+document.getElementById("app").replaceChildren(tpl.content.cloneNode(true));
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const MESI = ["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"];
+const GIORNI = ["domenica","lunedì","martedì","mercoledì","giovedì","venerdì","sabato"];
+const parse = s => { const [y,m,d] = String(s).split("-").map(Number); return new Date(y, m-1, d); };
+const today = () => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); };
+const diff = s => Math.round((parse(s) - today()) / 864e5);
+const quando = s => { const k = diff(s); return k === 0 ? "Oggi" : k === 1 ? "Domani" : k > 1 && k < 7 ? "Tra " + k + " giorni" : ""; };
+const lungo = s => { const d = parse(s); return GIORNI[d.getDay()] + " " + d.getDate() + " " + MESI[d.getMonth()]; };
+const riga = a => "📌 " + lungo(a.data) + (a.ora ? " ore " + a.ora : "") + " – " + a.titolo + (a.luogo ? " (" + a.luogo + ")" : "") + (a.circolare ? " [" + cn(a.circolare) + "]" : "") + (a.classi ? "\n   👥 Classi: " + a.classi : "") + (a.note ? "\n   " + a.note : "") + (a.ata ? "\n   ⚠️ " + a.ata : "");
+const cn = c => /^\d/.test(String(c)) ? "Circ. n. " + c : String(c);
+const wa = t => "https://wa.me/?text=" + encodeURIComponent(t);
+
+let items = [];
+try { items = JSON.parse($("data").textContent).filter(a => a && a.id && a.data && a.titolo); } catch (e) { items = []; }
+let meteo = null;
+try { meteo = JSON.parse($("meteo").textContent); } catch (e) { meteo = null; }
+let turni = null;
+try { turni = JSON.parse($("turni").textContent); } catch (e) { turni = null; }
+let settimanali = [];
+try { settimanali = JSON.parse($("settimanali").textContent) || []; } catch (e) { settimanali = []; }
+let santi = {};
+try { santi = JSON.parse($("santi").textContent) || {}; } catch (e) { santi = {}; }
+const santoDi = d => { const k = d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); return typeof santi[k] === "string" ? santi[k] : ""; };
+let contatti = [];
+try { contatti = JSON.parse($("contatti").textContent).filter(c => c && c.id && c.nome); } catch (e) { contatti = []; }
+let canEdit = false, art = null, dl = null, editing = null, busy = false;
+
+const pad = n => String(n).padStart(2, "0");
+const ymd = d => d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate());
+const circUrl = c => /^\d/.test(String(c)) ? "https://gulliepennisi.edu.it/?s=" + encodeURIComponent("Circolare " + c + "/2026") : "";
+const circHtml = c => { const u = circUrl(c); return u ? '<a class="circ" href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(cn(c)) + '</a>' : esc(cn(c)); };
+function orari(a){
+  if (!a.ora) return null;
+  const [h, mi] = a.ora.split(":").map(Number), d = parse(a.data);
+  const st = new Date(d.getFullYear(), d.getMonth(), d.getDate(), h, mi);
+  const f = /Fino alle (\d{1,2})[:.](\d{2})/.exec(a.note || "");
+  const en = f ? new Date(d.getFullYear(), d.getMonth(), d.getDate(), +f[1], +f[2]) : new Date(st.getTime() + 3600e3);
+  return [st, en > st ? en : new Date(st.getTime() + 3600e3)];
+}
+const stamp = d => ymd(d) + "T" + pad(d.getHours()) + pad(d.getMinutes()) + "00";
+function dettagli(a){ return [a.classi ? "Classi: " + a.classi : "", a.note, a.ata, a.circolare ? cn(a.circolare) : ""].filter(Boolean).join("\n"); }
+function gcal(a){
+  const o = orari(a), d = parse(a.data), n = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1);
+  const dates = o ? stamp(o[0]) + "/" + stamp(o[1]) : ymd(d) + "/" + ymd(n);
+  return "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(a.titolo) + "&dates=" + dates + "&ctz=Europe/Rome&details=" + encodeURIComponent(dettagli(a)) + (a.luogo ? "&location=" + encodeURIComponent(a.luogo) : "");
+}
+function ics(a){
+  const o = orari(a), d = parse(a.data), n = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1);
+  const e = t => String(t).replace(/\\/g, "\\\\").replace(/\n/g, "\\n").replace(/([,;])/g, "\\$1");
+  return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Appuntamenti ATA//IT","BEGIN:VEVENT","UID:" + a.id + "@appuntamenti-ata","DTSTAMP:" + stamp(new Date()),
+    o ? "DTSTART;TZID=Europe/Rome:" + stamp(o[0]) : "DTSTART;VALUE=DATE:" + ymd(d), o ? "DTEND;TZID=Europe/Rome:" + stamp(o[1]) : "DTEND;VALUE=DATE:" + ymd(n),
+    "SUMMARY:" + e(a.titolo), a.luogo ? "LOCATION:" + e(a.luogo) : "", "DESCRIPTION:" + e(dettagli(a)), "END:VEVENT","END:VCALENDAR"].filter(Boolean).join("\r\n");
+}
+const calBtn = (a, cls) => '<button class="btn ' + cls + '" type="button" data-cal="' + esc(a.id) + '">Aggiungi al calendario</button>';
+const isoLocal = d => { const o = -d.getTimezoneOffset(), sg = o >= 0 ? "+" : "-", ao = Math.abs(o); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + "T" + pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":00" + sg + pad(Math.floor(ao / 60)) + ":" + pad(ao % 60); };
+function outlook(a){
+  const o = orari(a), d = parse(a.data), n = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1);
+  const day = x => x.getFullYear() + "-" + pad(x.getMonth() + 1) + "-" + pad(x.getDate());
+  return "https://outlook.live.com/calendar/0/deeplink/compose?path=%2Fcalendar%2Faction%2Fcompose&rru=addevent&subject=" + encodeURIComponent(a.titolo) +
+    "&startdt=" + encodeURIComponent(o ? isoLocal(o[0]) : day(d)) + "&enddt=" + encodeURIComponent(o ? isoLocal(o[1]) : day(n)) + (o ? "" : "&allday=true") +
+    "&body=" + encodeURIComponent(dettagli(a)) + (a.luogo ? "&location=" + encodeURIComponent(a.luogo) : "");
+}
+const CALS = {
+  phone: ["Calendario del telefono", "iPhone o Android: si apre il calendario che usi già"],
+  google: ["Google Calendar", "Se usi il calendario di Google"],
+  outlook: ["Outlook", "Se usi il calendario di Outlook o Hotmail"]
+};
+let calPref = ""; try { calPref = localStorage.getItem("calPref") || ""; } catch (e) {}
+let calItem = null;
+function openUrl(u){ const l = document.createElement("a"); l.href = u; l.target = "_blank"; l.rel = "noopener"; document.body.appendChild(l); l.click(); l.remove(); }
+async function addTo(kind, a){
+  if (kind === "google") { openUrl(gcal(a)); return true; }
+  if (kind === "outlook") { openUrl(outlook(a)); return true; }
+  if (!dl) return false;
+  try { await dl.save({ filename: "appuntamento.ics", data: new Blob([ics(a)], { type: "text/calendar" }) }); return true; }
+  catch (err) { return err && err.code === "declined"; }
+}
+function openCal(a){
+  calItem = a;
+  $("calT").textContent = a ? "In quale calendario?" : "Il tuo calendario";
+  $("calSub").textContent = a ? a.titolo : "Scegli dove salvare gli appuntamenti quando tocchi “Aggiungi al calendario”.";
+  $("calOpts").innerHTML = Object.entries(CALS).map(([k, v]) => '<button class="opt' + (k === calPref ? ' sel' : '') + '" type="button" data-calopt="' + k + '"' + (k === "phone" && !dl ? ' disabled' : '') + '>' + v[0] + '<span>' + (k === "phone" && !dl ? "Da questo link il telefono non permette di salvare: usa Google o Outlook" : v[1]) + '</span></button>').join("");
+  $("remW").hidden = !a; $("calMsg").textContent = "";
+  $("calBg").hidden = false;
+  const f = $("calOpts").querySelector(".opt:not(:disabled)"); if (f) f.focus();
+}
+function closeCal(){ $("calBg").hidden = true; calItem = null; }
+function updMyCal(){ $("myCal").textContent = calPref && CALS[calPref] ? "Il tuo calendario: " + CALS[calPref][0] + " · cambia" : "Scegli il tuo calendario"; }
+const mini = a => { const d = parse(a.data); return '<div class="mini"><span class="md">' + GIORNI[d.getDay()].slice(0,3) + ' ' + d.getDate() + ' ' + MESI[d.getMonth()].slice(0,3) + (a.ora ? ' · ' + esc(a.ora) : '') + '</span><span class="mt">' + esc(a.titolo) + '</span>' + (a.classi ? '<span class="mi"><b>Classi:</b> ' + esc(a.classi) + '</span>' : '') + ((a.ata || a.note) ? '<span class="mi">' + esc(a.ata || a.note) + '</span>' : '') + '</div>'; };
+
+function etichetta(s, i){ const k = diff(s); if (k === 0) return "Oggi"; if (k === 1) return "Domani"; return i === 0 ? "Prossimo · tra " + k + " giorni" : "Tra " + k + " giorni"; }
+function slide(n, i){
+  const d = parse(n.data), q = etichetta(n.data, i);
+  return '<div class="slide"><div class="next"><div class="sheet"><div class="mon">' + MESI[d.getMonth()] + '</div><div class="day">' + d.getDate() + '</div><div class="wd">' + GIORNI[d.getDay()] + '</div></div><div>' +
+    '<span class="when' + (q === "Oggi" ? " today" : "") + '">' + q + '</span>' +
+    '<h2>' + esc(n.titolo) + '</h2><div class="meta">' + (n.ora ? '<span>Ore <b>' + esc(n.ora) + '</b></span>' : '') + (n.luogo ? '<span><b>' + esc(n.luogo) + '</b></span>' : '') + (n.circolare ? '<span><b>' + circHtml(n.circolare) + '</b></span>' : '') + '</div>' +
+    (n.classi ? '<div class="cls"><b>Classi:</b> ' + esc(n.classi) + '</div>' : '') + (n.note ? '<p class="note">' + esc(n.note) + '</p>' : '') + (n.ata ? '<div class="ata">' + esc(n.ata) + '</div>' : '') +
+    '<div class="cbtns"><a class="btn wa" href="' + esc(wa("Promemoria:\n" + riga(n))) + '" target="_blank" rel="noopener">Manda su WhatsApp</a>' + calBtn(n, "cal") + '</div></div></div></div>';
+}
+function setupCar(total){
+  const car = $("car"), prev = $("prev"), nxt = $("nxt"), count = $("count");
+  const idx = () => Math.round(car.scrollLeft / Math.max(1, car.clientWidth));
+  const go = i => { const k = Math.max(0, Math.min(total - 1, i)); car.scrollTo({ left: k * car.clientWidth, behavior: "smooth" }); };
+  const upd = () => { const i = idx(); count.textContent = (i + 1) + " di " + total; prev.disabled = i <= 0; nxt.disabled = i >= total - 1; };
+  prev.addEventListener("click", () => go(idx() - 1));
+  nxt.addEventListener("click", () => go(idx() + 1));
+  car.addEventListener("keydown", e => { if (e.key === "ArrowRight") { e.preventDefault(); go(idx() + 1); } if (e.key === "ArrowLeft") { e.preventDefault(); go(idx() - 1); } });
+  let t = 0; car.addEventListener("scroll", () => { cancelAnimationFrame(t); t = requestAnimationFrame(upd); }, { passive: true });
+  upd();
+}
+
+const LIV = { nd: ["Da verificare", ""], verde: ["Verde", "Nessuna allerta"], gialla: ["Gialla", "Allerta gialla"], arancione: ["Arancione", "Allerta arancione"], rossa: ["Rossa", "Allerta rossa"] };
+function icona(c){
+  const rays = (cx, cy, r) => Array.from({length: 8}, (_, i) => { const a = i * Math.PI / 4; return '<line x1="' + (cx + Math.cos(a) * (r + 3)).toFixed(1) + '" y1="' + (cy + Math.sin(a) * (r + 3)).toFixed(1) + '" x2="' + (cx + Math.cos(a) * (r + 7)).toFixed(1) + '" y2="' + (cy + Math.sin(a) * (r + 7)).toFixed(1) + '" stroke="#f5b400" stroke-width="2.5" stroke-linecap="round"/>'; }).join("");
+  const sun = rays(18, 16, 7) + '<circle cx="18" cy="16" r="7" fill="#f5b400"/>';
+  const cloud = (x, col) => '<path d="M' + (x+8) + ' 36h24a8 8 0 0 0 0-16 11 11 0 0 0-21-2 8 8 0 0 0-3 18z" fill="' + col + '"/>';
+  const drops = '<path class="goc" d="M20 38l-3 6M36 38l-3 6" stroke="#1d5fae" stroke-width="2.5" stroke-linecap="round"/><path class="goc2" d="M28 38l-3 6" stroke="#1d5fae" stroke-width="2.5" stroke-linecap="round"/>';
+  let b = "";
+  if (c === "clear") b = rays(26, 22, 10) + '<circle cx="26" cy="22" r="10" fill="#f5b400"/>';
+  else if (c === "partly_cloudy") b = sun + cloud(6, "#b8c4cc");
+  else if (c === "cloudy" || c === "fog") b = cloud(4, "#9aa8b2");
+  else if (c === "drizzle") b = cloud(4, "#9aa8b2") + '<path class="goc" d="M22 39l-1.5 3" stroke="#1d5fae" stroke-width="2.5" stroke-linecap="round"/><path class="goc2" d="M32 39l-1.5 3" stroke="#1d5fae" stroke-width="2.5" stroke-linecap="round"/>';
+  else if (c === "showers") b = sun + cloud(6, "#8796a1") + drops;
+  else if (c === "rain") b = cloud(4, "#7d8b96") + drops;
+  else if (c === "thunderstorm") b = cloud(4, "#6c7a85") + '<path class="ful" d="M28 35l-6 8h5l-3 8" stroke="#f5b400" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" fill="none"/>';
+  else if (c === "snow") b = cloud(4, "#9aa8b2") + '<circle cx="20" cy="41" r="2" fill="#7fb5ff"/><circle cx="30" cy="43" r="2" fill="#7fb5ff"/>';
+  else b = cloud(4, "#9aa8b2");
+  return '<svg viewBox="0 0 52 48" aria-hidden="true">' + b + '</svg>';
+}
+const MINI = {
+  temp: '<svg class="mi2" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a2 2 0 0 1 4 0v9.3a4.5 4.5 0 1 1-4 0z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="17" r="2.2" fill="#d2382a"/><path d="M12 15V8" stroke="#d2382a" stroke-width="2.2" stroke-linecap="round"/></svg>',
+  drop: '<svg class="mi2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z" fill="#1d5fae"/></svg>',
+  wind: '<svg class="mi2" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h11a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
+};
+const CIELO = { clear: "Sereno", partly_cloudy: "Poco nuvoloso", cloudy: "Nuvoloso", fog: "Nebbia", drizzle: "Pioviggine", rain: "Pioggia", showers: "Rovesci", thunderstorm: "Temporale", snow: "Neve" };
+function renderMeteo(){
+  if (!meteo || !Array.isArray(meteo.giorni)) { $("wxSec").hidden = true; return; }
+  const gg = meteo.giorni.filter(g => g && g.data && diff(g.data) >= 0).slice(0, 7);
+  const a = meteo.allerta || { livello: "nd" }, lv = LIV[a.livello] ? a.livello : "nd";
+  $("alertBox").innerHTML = '<div class="alert al-' + lv + '"><span class="lv">Allerta: ' + LIV[lv][0] + '</span><p>' + esc(a.testo || "") + (/^https:\/\//.test(a.fonte || "") ? ' <a href="' + esc(a.fonte) + '" target="_blank" rel="noopener">Avviso ufficiale</a>' : '') + '</p></div>';
+  if (!gg.length) { $("wx").innerHTML = ""; $("wxNote").textContent = "Le previsioni non sono ancora aggiornate."; $("wxSec").hidden = false; return; }
+  $("wx").innerHTML = gg.map(g => { const d = parse(g.data), k = diff(g.data), p = Math.max(0, Math.min(100, Math.round(+g.pioggia || 0)));
+    return '<div class="wxd' + (k === 0 ? ' oggi' : '') + '"><div class="g">' + (k === 0 ? "Oggi" : k === 1 ? "Domani" : GIORNI[d.getDay()].slice(0,3) + " " + d.getDate()) + '</div>' + icona(String(g.cielo)) +
+      '<div class="cl">' + esc(CIELO[g.cielo] || "") + '</div>' +
+      '<div class="rw" title="Temperatura massima e minima">' + MINI.temp + '<span class="t">' + Math.round(+g.max) + '° <span>' + Math.round(+g.min) + '°</span></span></div>' +
+      '<div class="rw p" title="Probabilità di pioggia">' + MINI.drop + p + '%</div><div class="bar2"><i style="width:' + p + '%"></i></div>' +
+      (g.raffiche ? '<div class="rw vt" title="Raffiche di vento">' + MINI.wind + Math.round(+g.raffiche) + ' km/h</div>' : '') + '</div>'; }).join("");
+  const age = meteo.aggiornato ? -diff(meteo.aggiornato) : 0;
+  $("wxNote").textContent = "Previsioni aggiornate " + (age <= 0 ? "oggi" : age === 1 ? "ieri" : "il " + lungo(meteo.aggiornato)) + ". L'allerta ufficiale si esprime a colori (verde, gialla, arancione, rossa), non in percentuale.";
+  $("wxSec").hidden = false;
+}
+function splashMeteo(){
+  if (!meteo || !Array.isArray(meteo.giorni)) return "";
+  const gg = meteo.giorni.filter(g => g && g.data && diff(g.data) >= 0).slice(0, 3);
+  if (!gg.length) return "";
+  const a = meteo.allerta || {}, lv = LIV[a.livello] && a.livello !== "nd" ? a.livello : "";
+  return '<div class="swx">' + gg.map(g => { const k = diff(g.data), d = parse(g.data);
+    return '<div class="swd"><div class="g">' + (k === 0 ? "Oggi" : k === 1 ? "Domani" : GIORNI[d.getDay()]) + '</div>' + icona(String(g.cielo)) +
+      '<div class="c">' + esc(CIELO[g.cielo] || "") + '</div>' +
+      '<div class="r">' + MINI.temp + Math.round(+g.max) + '° <span>' + Math.round(+g.min) + '°</span></div>' +
+      '<div class="r">' + MINI.drop + Math.round(+g.pioggia || 0) + '%</div>' +
+      (g.raffiche ? '<div class="r">' + MINI.wind + Math.round(+g.raffiche) + ' km/h</div>' : '') + '</div>'; }).join("") + '</div>' +
+    '<div class="salert al-' + (lv || "nd") + '">' + (lv ? 'Allerta ' + LIV[lv][0].toLowerCase() + (lv === "verde" ? ': nessuna allerta' : a.testo ? ': ' + esc(a.testo) : '') : 'Allerta meteo: da verificare sull\'avviso ufficiale') + '</div>';
+}
+const PIOGGIA = ["drizzle", "rain", "showers", "thunderstorm"];
+function oggiPiove(){
+  if (location.hash === "#prova-pioggia" || location.hash === "#prova-temporale") return 2;
+  const g = meteo && Array.isArray(meteo.giorni) ? meteo.giorni.find(x => x && diff(x.data) === 0) : null;
+  if (!g) return 0;
+  const p = +g.pioggia || 0;
+  return (PIOGGIA.includes(g.cielo) && p >= 40) || p >= 60 ? (g.cielo === "drizzle" && p < 70 ? 1 : 2) : 0;
+}
+function oggiTemporale(){
+  if (location.hash === "#prova-temporale") return true;
+  const g = meteo && Array.isArray(meteo.giorni) ? meteo.giorni.find(x => x && diff(x.data) === 0) : null;
+  return !!g && g.cielo === "thunderstorm";
+}
+function fulminiHtml(){
+  const bolt = c => '<svg class="bolt ' + c + '" viewBox="0 0 60 140" aria-hidden="true"><path d="M34 0L12 62h18L8 140l46-86H34L50 0z" fill="#fffbe6"/></svg>';
+  return '<div class="flash" aria-hidden="true"></div>' + bolt("b1") + bolt("b2");
+}
+function pioggiaHtml(forza){
+  if (!forza) return "";
+  let x = 7, out = "";
+  const r = () => (x = x * 16807 % 2147483647) / 2147483647;
+  const n = forza === 1 ? 45 : 90;
+  for (let i = 0; i < n; i++) out += '<i style="left:' + (r() * 110).toFixed(1) + '%;--h:' + Math.round(40 + r() * 50) + 'px;--d:' + (0.55 + r() * 0.5).toFixed(2) + 's;--w:-' + (r() * 1.2).toFixed(2) + 's;opacity:' + (0.35 + r() * 0.5).toFixed(2) + '"></i>';
+  return '<div class="rain" aria-hidden="true">' + out + '</div>';
+}
+let tuDay = null;
+function renderTurni(){
+  if (!turni || !Array.isArray(turni.giorni) || !Array.isArray(turni.righe) || !turni.righe.length) { $("tuSec").hidden = true; return; }
+  const g = turni.giorni, finita = diff(turni.fine) < 0;
+  if (tuDay === null || tuDay >= g.length) { const i = g.findIndex(x => diff(x) === 0); tuDay = i >= 0 ? i : 0; }
+  $("tuSub").textContent = (turni.titolo ? turni.titolo + ", " : "") + (turni.settimana || "");
+  $("tuTabs").innerHTML = g.map((x, i) => { const d = parse(x); return '<button class="tab' + (i === tuDay ? ' on' : '') + '" role="tab" aria-selected="' + (i === tuDay) + '" data-tu="' + i + '">' + (diff(x) === 0 ? "Oggi" : GIORNI[d.getDay()].slice(0,3) + " " + d.getDate()) + '</button>'; }).join("");
+  $("tuList").innerHTML = turni.righe.map(r => { const t = String((r.turni || [])[tuDay] || ""), off = !/\d/.test(t), pm = /^1[2-9]/.test(t);
+    return '<div class="trow"><div><div class="tn">' + esc(r.nome) + '</div><div class="tr">' + esc(r.reparto || "") + '</div></div><div class="th' + (off ? ' off' : pm ? ' pm' : '') + '">' + esc(t || "—") + '</div></div>'; }).join("");
+  $("tuNote").textContent = (finita ? "Questa settimana è finita: il nuovo orario comparirà appena arriva dalla segreteria. " : "") + (turni.note || "");
+  $("tuSec").hidden = false;
+}
+function renderDomani(next){
+  const t = today(), dom = new Date(t.getFullYear(), t.getMonth(), t.getDate() + 1);
+  const ds = dom.getFullYear() + "-" + pad(dom.getMonth() + 1) + "-" + pad(dom.getDate());
+  const lst = items.filter(a => a.data === ds).sort((a, b) => (a.ora || "").localeCompare(b.ora || ""));
+  $("domT").textContent = "Domani a scuola · " + GIORNI[dom.getDay()] + " " + dom.getDate() + " " + MESI[dom.getMonth()];
+  const w = meteo && Array.isArray(meteo.giorni) ? meteo.giorni.find(x => x && x.data === ds) : null;
+  $("domList").innerHTML = (lst.length ? lst.map(mini).join("") : '<p class="none">' + (dom.getDay() === 0 ? "Domenica: nessun appuntamento." : "Nessun appuntamento in programma.") + '</p>') +
+    (w ? '<div class="tnote">' + MINI.temp + Math.round(+w.max) + '° · ' + MINI.drop + Math.round(+w.pioggia || 0) + '% di pioggia · ' + esc(CIELO[w.cielo] || "") + '</div>' : '');
+}
+function setBig(on){ document.documentElement.classList.toggle("big", on); const b = $("aplus"); if (b) { b.textContent = on ? "A−" : "A+"; b.setAttribute("aria-pressed", String(on)); b.setAttribute("aria-label", on ? "Testo normale" : "Ingrandisci il testo"); } try { localStorage.setItem("testoGrande", on ? "1" : "0"); } catch (e) {} }
+const hm = s => { const m = /^(\d{1,2})[:.](\d{2})/.exec(String(s || "")); return m ? (+m[1]) * 60 + (+m[2]) : null; };
+const fmt = n => Math.floor(n / 60) + ":" + pad(n % 60);
+function fineDi(a){ const f = /Fino alle (\d{1,2})[:.](\d{2})/.exec(a.note || ""); return f ? (+f[1]) * 60 + (+f[2]) : null; }
+const SENZA_ORA = /collegio|consigli di classe|scuola-famiglia|dipartiment|scrutini/i;
+function pomeriggi(){
+  const out = [], t = today();
+  for (let i = 0; i < 15; i++) {
+    const d = new Date(t.getFullYear(), t.getMonth(), t.getDate() + i);
+    const ds = d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+    const day = items.filter(a => a.data === ds);
+    if (day.some(a => /^Scuola chiusa|^Vacanze/.test(a.titolo))) continue;
+    const lst = day.filter(a => a.tipo !== "scadenza").filter(a => { const st = hm(a.ora), en = fineDi(a); return (st !== null && (st >= 13 * 60 || (en !== null && en > 14 * 60))) || (!a.ora && SENZA_ORA.test(a.titolo)); })
+      .sort((a, b) => (hm(a.ora) ?? 9999) - (hm(b.ora) ?? 9999));
+    if (!lst.length) continue;
+    const fuori = a => /teatro|siciliafiera|misterbianco|grecia|online/i.test(a.luogo || "");
+    let max = null, ignota = false;
+    lst.filter(a => !fuori(a)).forEach(a => { const en = fineDi(a), st = hm(a.ora); if (en !== null) max = Math.max(max ?? 0, en); else if (st !== null) { max = Math.max(max ?? 0, st + 60); ignota = true; } else ignota = true; });
+    out.push({ d, ds, lst, max, ignota, fuori });
+  }
+  return out;
+}
+function renderPom(){
+  const P = pomeriggi();
+  $("pomList").innerHTML = P.length ? P.map(x => {
+    const k = diff(x.ds), g0 = GIORNI[x.d.getDay()], lab = k === 0 ? "Oggi" : k === 1 ? "Domani" : g0[0].toUpperCase() + g0.slice(1) + " " + x.d.getDate() + " " + MESI[x.d.getMonth()];
+    const fino = x.max !== null ? "Scuola aperta fino alle " + fmt(x.max) + (x.ignota ? " circa" : "") : "Orario da verificare";
+    return '<div class="pday"><div class="phead"><span class="pd">' + lab + '</span><span class="pf">' + fino + '</span></div>' +
+      x.lst.map(a => { const en = fineDi(a); return '<div class="pit"><span class="po">' + (a.ora ? esc(a.ora) + (en !== null ? "–" + fmt(en) : "") : "Orario n.d.") + '</span><span class="pt">' + esc(a.titolo) + (x.fuori(a) ? '<span class="ext">fuori sede</span>' : '') + '</span>' + (a.luogo || a.classi ? '<span class="pl">' + esc([a.luogo, a.classi].filter(Boolean).join(" · ")) + '</span>' : '') + '</div>'; }).join("") + '</div>';
+  }).join("") : '<p class="none">Nessuna attività pomeridiana nei prossimi 15 giorni.</p>';
+  $("pomSett").innerHTML = settimanali.map(w => '<div class="pit"><span class="po">' + esc(w.giorno) + ' ' + esc(w.orario) + '</span><span class="pt">' + esc(w.titolo) + '</span><span class="pl">' + esc([w.luogo, w.note].filter(Boolean).join(" · ")) + '</span></div>').join("");
+  const txt = "Pomeriggi a scuola (per i turni):\n\n" + P.filter(x => diff(x.ds) < 8).map(x => "📅 " + lungo(x.ds) + (x.max !== null ? " – aperta fino alle " + fmt(x.max) + (x.ignota ? " circa" : "") : "") + "\n" + x.lst.map(a => { const en = fineDi(a); return "   " + (a.ora ? a.ora + (en !== null ? "-" + fmt(en) : "") : "orario n.d.") + " " + a.titolo + (a.luogo ? " (" + a.luogo + ")" : ""); }).join("\n")).join("\n\n") +
+    "\n\nOgni settimana:\n" + settimanali.map(w => "   " + w.giorno + " " + w.orario + " " + w.titolo).join("\n");
+  $("pomWa").href = wa(txt);
+}
+function vaiPomeriggi(){ closeSplash(); setTimeout(() => { const el = $("pomSec"); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }, 420); }
+let ai = null, chatHist = [], chatBusy = false;
+const CHIPS = ["Cosa c'è domani?", "Quando è il prossimo sciopero?", "Chi è di turno oggi?", "Fino a che ora è aperta la scuola giovedì?", "Quando iniziano le vacanze di Natale?", "Che tempo fa domani?"];
+function contesto(){
+  const t = today(), oggi = t.getFullYear() + "-" + pad(t.getMonth() + 1) + "-" + pad(t.getDate());
+  const ap = [...items].sort((a, b) => (a.data + (a.ora || "")).localeCompare(b.data + (b.ora || ""))).map(a => [a.data + " (" + GIORNI[parse(a.data).getDay()] + ")", a.ora || "", a.titolo, a.luogo || "", a.classi ? "classi: " + a.classi : "", a.note || "", a.ata || "", a.circolare ? cn(a.circolare) : ""].filter(Boolean).join(" | ")).join("\n");
+  const tu = turni && Array.isArray(turni.righe) ? "Turni collaboratori scolastici " + (turni.settimana || "") + " (giorni: " + (turni.giorni || []).join(", ") + "):\n" + turni.righe.map(r => r.nome + " (" + (r.reparto || "") + "): " + (r.turni || []).join(" ; ")).join("\n") + (turni.note ? "\nNote: " + turni.note : "") : "";
+  const me = meteo && Array.isArray(meteo.giorni) ? "Meteo Acireale (aggiornato " + (meteo.aggiornato || "") + "):\n" + meteo.giorni.map(g => g.data + ": " + (CIELO[g.cielo] || g.cielo) + ", max " + g.max + "°, min " + g.min + "°, pioggia " + g.pioggia + "%, raffiche " + g.raffiche + " km/h").join("\n") + "\nAllerta: " + ((meteo.allerta || {}).livello || "nd") + " – " + ((meteo.allerta || {}).testo || "") : "";
+  const se = settimanali.map(w => w.giorno + " " + w.orario + " " + w.titolo + " (" + (w.luogo || "") + ")").join("\n");
+  const co = contatti.map(c => c.nome + ": " + c.info).join("\n");
+  const sa = Object.keys(santi).sort().map(k => k + ": " + santi[k]).join("\n");
+  return "Oggi è " + GIORNI[t.getDay()] + " " + oggi + ".\n\nAPPUNTAMENTI (data | ora | titolo | luogo | classi | note | avviso ATA | fonte):\n" + ap + "\n\nATTIVITÀ SETTIMANALI:\n" + se + "\n\n" + tu + "\n\n" + me + "\n\nNUMERI UTILI:\n" + co + "\n\nSANTO DEL GIORNO:\n" + sa;
+}
+const ISTR = "Sei l'assistente della pagina 'Appuntamenti del personale ATA e altre circolari 2026-2027' dell'IIS Gulli e Pennisi (Liceo Classico di Acireale e Liceo Scientifico di Aci Bonaccorsi). Chi ti scrive è un collaboratore scolastico o un collega della segreteria, spesso poco pratico di tecnologia. Rispondi in italiano semplice, breve (al massimo 5 righe), cordiale, senza markdown, senza asterischi e senza elenchi lunghi. Usa SOLO le informazioni qui sotto. Se la risposta non c'è, dillo chiaramente e consiglia di chiedere in segreteria o di guardare la circolare. Non inventare date, orari, nomi o numeri. Per i giorni scrivi il giorno della settimana e la data (es. giovedì 10 dicembre). Non dare mai motivi delle assenze dei colleghi: scrivi solo 'non in servizio'.\n\n";
+function bolla(txt, who){ const d = document.createElement("div"); d.className = "msgb " + who; d.textContent = txt; $("chatLog").appendChild(d); $("chatLog").scrollTop = $("chatLog").scrollHeight; return d; }
+const norm = x => String(x || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+function giornoDa(q){
+  const t = today(), add = n => new Date(t.getFullYear(), t.getMonth(), t.getDate() + n);
+  if (/dopodomani/.test(q)) return add(2);
+  if (/domani/.test(q)) return add(1);
+  if (/oggi|stamattina|stasera|stamane/.test(q)) return add(0);
+  const gs = ["domenica","lunedi","martedi","mercoledi","giovedi","venerdi","sabato"];
+  for (let i = 0; i < 7; i++) if (q.includes(gs[i])) { let n = (i - t.getDay() + 7) % 7; return add(n); }
+  const m = /\b(\d{1,2})\s+(gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre)/.exec(q);
+  if (m) { const mi = MESI.indexOf(m[2]); let y = t.getFullYear(); if (mi < t.getMonth() - 1) y++; return new Date(y, mi, +m[1]); }
+  return null;
+}
+const dstr = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+const rigaBreve = a => lungo(a.data) + (a.ora ? ", ore " + a.ora : "") + ": " + a.titolo + (a.luogo ? " (" + a.luogo + ")" : "") + (a.classi ? ". Classi: " + a.classi : "");
+function rispostaLocale(domanda){
+  const q = norm(domanda), d = giornoDa(q);
+  if (/turn|servizio|lavora|chi c.e/.test(q) && turni && Array.isArray(turni.righe)) {
+    const g = d || today(), i = (turni.giorni || []).indexOf(dstr(g));
+    const chi = turni.righe.find(r => q.includes(norm(r.nome).split(" ")[0]));
+    if (i < 0) return "Non ho i turni per " + lungo(dstr(g)) + ". Quelli caricati sono " + (turni.settimana || "") + ".";
+    if (chi) return chi.nome + ", " + lungo(dstr(g)) + ": " + chi.turni[i] + ".";
+    return "Turni di " + lungo(dstr(g)) + ":\n" + turni.righe.map(r => r.nome + ": " + r.turni[i]).join("\n");
+  }
+  if (/meteo|tempo fa|piov|pioggia|allerta|sole/.test(q) && meteo && Array.isArray(meteo.giorni)) {
+    const g = meteo.giorni.find(x => x.data === dstr(d || today()));
+    const al = meteo.allerta && meteo.allerta.livello && meteo.allerta.livello !== "nd" ? " Allerta: " + meteo.allerta.livello + "." : "";
+    return g ? lungo(g.data) + ": " + (CIELO[g.cielo] || "") + ", massima " + Math.round(g.max) + "°, minima " + Math.round(g.min) + "°, pioggia " + g.pioggia + "%." + al : "Non ho le previsioni per quel giorno.";
+  }
+  if (/santo|onomastico|si festeggia/.test(q)) { const g = d || today(), sn = santoDi(g); return sn ? lungo(dstr(g)) + " si festeggia " + sn + "." : "Non ho il santo per quel giorno."; }
+  if (/numero|telefono|email|mail|pec|chiamare/.test(q)) return contatti.map(c => c.nome + ": " + c.info).join("\n");
+  if (/fino a che ora|aperta|pomeriggio/.test(q)) {
+    const P = pomeriggi(), x = d ? P.find(p => p.ds === dstr(d)) : P[0];
+    if (!x) return d ? "Per " + lungo(dstr(d)) + " non ci sono attività di pomeriggio segnate." : "Non ci sono attività di pomeriggio nei prossimi giorni.";
+    return lungo(x.ds) + (x.max !== null ? ": scuola aperta fino alle " + fmt(x.max) + (x.ignota ? " circa" : "") : "") + ".\n" + x.lst.map(rigaBreve).join("\n");
+  }
+  const futuri = items.filter(a => diff(a.data) >= 0).sort((a, b) => (a.data + (a.ora || "")).localeCompare(b.data + (b.ora || "")));
+  if (d) { const l = futuri.filter(a => a.data === dstr(d)); return l.length ? l.map(rigaBreve).join("\n") : "Per " + lungo(dstr(d)) + " non ci sono appuntamenti segnati."; }
+  const stop = new Set(["quando","quand","che","cosa","c","e","il","lo","la","i","gli","le","un","una","di","del","della","dei","delle","a","al","alla","per","con","prossimo","prossima","ci","sono","sara","fa","fare","mi","dici","dimmi","come","dove","chi","qual","quale","quali","in","su","da"]);
+  const parole = q.replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter(w => w.length > 2 && !stop.has(w)).map(w => w.length > 5 ? w.slice(0, w.length - 1) : w);
+  if (!parole.length) return "Prova a chiedermi per esempio: cosa c'è domani, quando è lo sciopero, chi è di turno oggi.";
+  const punti = a => { const t = norm([a.titolo, a.note, a.classi, a.luogo].join(" ")); return parole.reduce((n, w) => n + (t.includes(w) ? 1 : 0), 0); };
+  const ris = futuri.map(a => [punti(a), a]).filter(x => x[0] > 0).sort((x, y) => y[0] - x[0] || x[1].data.localeCompare(y[1].data)).slice(0, 4).map(x => x[1]);
+  return ris.length ? ris.map(rigaBreve).join("\n") : "Non ho trovato niente su questo nella pagina. Prova con altre parole o chiedi in segreteria.";
+}
+async function chiedi(domanda){
+  if (chatBusy || !domanda.trim()) return;
+  chatBusy = true; $("chatSend").disabled = true;
+  bolla(domanda, "me");
+  const b = bolla("Sto pensando…", "bot wait");
+  if (ai) {
+    chatHist.push({ role: "user", content: domanda });
+    const msgs = chatHist.slice(-8).map((m, i, arr) => i === 0 && m.role === "user" ? { role: "user", content: ISTR + contesto() + "\n\nDOMANDA: " + m.content } : m);
+    if (msgs[0].role !== "user") msgs.shift();
+    try {
+      const r = await ai(msgs, { cache: false, modelTier: "quick", onText: ({ text }) => { b.classList.remove("wait"); b.textContent = text; $("chatLog").scrollTop = $("chatLog").scrollHeight; } });
+      b.classList.remove("wait"); b.textContent = r.text || b.textContent;
+      chatHist.push({ role: "assistant", content: b.textContent });
+    } catch (err) {
+      chatHist.pop();
+      if (err && err.code === "not_granted") { ai = null; $("chatMode").textContent = "Risposte veloci dalla pagina"; }
+      b.classList.remove("wait"); b.textContent = (err && err.code === "rate_limited" ? "Troppe domande in poco tempo: intanto ecco cosa trovo nella pagina.\n\n" : "") + rispostaLocale(domanda);
+    }
+  } else { b.classList.remove("wait"); b.textContent = rispostaLocale(domanda); }
+  chatBusy = false; $("chatSend").disabled = false;
+}
+function apriChat(){
+  $("chatBg").hidden = false;
+  if (!$("chatLog").children.length) bolla("Ciao! Sono l'assistente della pagina. Chiedimi di appuntamenti, classi, scioperi, turni, pomeriggi, meteo o numeri utili.", "bot");
+  $("chatChips").innerHTML = CHIPS.map(c => '<button class="chip" type="button" data-chip="' + esc(c) + '">' + esc(c) + '</button>').join("");
+  setTimeout(() => $("chatIn").focus(), 50);
+}
+function saluto(){ const h = new Date().getHours(); return h < 13 ? "Buongiorno!" : h < 18 ? "Buon pomeriggio!" : "Buonasera!"; }
+function renderSplash(next){
+  const t = today(), oggi = next.filter(a => diff(a.data) === 0), p = next.find(a => diff(a.data) > 0) || next[0];
+  const vac = next.find(a => /^Vacanze/i.test(a.titolo)), fine = next.find(a => /^Ultimo giorno di lezione/i.test(a.titolo));
+  const pd = p ? parse(p.data) : null;
+  const forza = oggiPiove();
+  const temp = oggiTemporale();
+  $("splash").classList.toggle("piove", !!forza && !temp);
+  $("splash").classList.toggle("temporale", temp);
+  $("splash").innerHTML = (temp ? fulminiHtml() : "") + pioggiaHtml(temp ? 2 : forza) +
+    '<div class="school"><b>IIS “Gulli e Pennisi”</b>Liceo Classico di Acireale · Liceo Scientifico di Aci Bonaccorsi</div>' +
+    '<div class="shead"><div class="sheet"><div class="mon">' + MESI[t.getMonth()] + '</div><div class="day">' + t.getDate() + '</div><div class="wd">' + GIORNI[t.getDay()] + '</div></div>' +
+    '<div class="stext"><p class="hello">' + saluto() + '</p>' +
+    '<h1>Appuntamenti del personale ATA e altre circolari 2026-2027</h1>' + (santoDi(t) ? '<p class="santo">Oggi si festeggia: <b>' + esc(santoDi(t)) + '</b></p>' : '') + '</div></div>' +
+    splashMeteo() +
+    '<div class="tiles">' +
+      '<div class="tile"><div class="k">Oggi</div><div class="v">' + (oggi.length ? oggi.length + (oggi.length === 1 ? " appuntamento" : " appuntamenti") : "Niente in programma") + '</div>' + (oggi.length ? '<div class="s">' + esc(oggi[0].titolo) + '</div>' : '') + '</div>' +
+      (p ? '<div class="tile"><div class="k">Prossimo</div><div class="v">' + GIORNI[pd.getDay()].slice(0,3) + ' ' + pd.getDate() + ' ' + MESI[pd.getMonth()].slice(0,3) + '</div><div class="s">' + esc(p.titolo) + '</div></div>' : '') +
+    '</div>' +
+    '<button class="enter" id="enter" type="button">Vedi gli appuntamenti</button>' +
+    '<button class="enter2" id="enterPom" type="button">Pomeriggi per i turni</button>' +
+    '<div class="tip">Aggiornato ogni giorno con le nuove circolari</div>';
+}
+function closeSplash(){
+  const sp = $("splash"); if (sp.hidden) return;
+  sp.classList.add("out"); document.body.style.overflow = "";
+  try { sessionStorage.setItem("splashVisto", "1"); } catch (e) {}
+  setTimeout(() => { sp.hidden = true; }, 380);
+}
+
+function render(){
+  const sorted = [...items].sort((a,b) => (a.data + (a.ora||"")).localeCompare(b.data + (b.ora||"")));
+  const next = sorted.filter(a => diff(a.data) >= 0), past = sorted.filter(a => diff(a.data) < 0).reverse();
+  if (!next.length) {
+    $("hero").innerHTML = '<div class="empty">Non ci sono appuntamenti in programma.' + (canEdit ? ' Aggiungi il primo qui sotto, dalla circolare.' : '') + '</div>';
+  } else {
+    $("hero").innerHTML = '<div class="car" id="car" tabindex="0" aria-label="Prossimi appuntamenti, scorri per vederli">' + next.map((n, i) => slide(n, i)).join('') + '</div>' +
+      '<div class="carbar"><button class="arrow" id="prev" type="button" aria-label="Appuntamento precedente">&#8249;</button><span class="count" id="count">1 di ' + next.length + '</span><button class="arrow" id="nxt" type="button" aria-label="Appuntamento successivo">&#8250;</button>' +
+      (next.length > 1 ? '<span class="hint">Scorri col dito per vedere i successivi</span>' : '') + '</div>';
+    setupCar(next.length);
+  }
+  if (!$("splash").hidden) renderSplash(next);
+  { const sn = santoDi(today()); $("santoH").hidden = !sn; $("santoH").innerHTML = sn ? "Santo del giorno: <b>" + esc(sn) + "</b>" : ""; }
+  const vac = next.find(a => /^Vacanze/i.test(a.titolo));
+  if (vac) { const k = diff(vac.data), nome = vac.titolo.replace(/^Vacanze/i, "vacanze");
+    $("cd").innerHTML = k === 0 ? "Da oggi iniziano le " + esc(nome) + "!" : k === 1 ? "Domani iniziano le " + esc(nome) + "!" : "Mancano <b>" + k + "</b> giorni alle " + esc(nome);
+    $("cd").hidden = false; } else $("cd").hidden = true;
+  const ataL = next.filter(a => a.ata || a.tipo === "scadenza").slice(0, 6);
+  $("ataSec").hidden = !ataL.length; $("ataList").innerHTML = ataL.map(mini).join("");
+  const nov = next.filter(a => a.aggiunto && diff(a.aggiunto) >= -7);
+  $("newSec").hidden = !nov.length; $("newList").innerHTML = nov.map(mini).join("");
+  renderRub();
+  renderMeteo();
+  renderTurni();
+  renderPom();
+  renderDomani(next);
+  $("list").innerHTML = next.length ? group(next) : '<p class="msg">Nessun appuntamento in arrivo.</p>';
+  $("pastBox").hidden = !past.length;
+  $("pastSum").textContent = "Appuntamenti passati (" + past.length + ")";
+  $("past").innerHTML = group(past);
+  const week = next.filter(a => diff(a.data) < 7);
+  $("weekBtn").hidden = !week.length;
+  $("weekBtn").href = wa("Appuntamenti dei prossimi 7 giorni:\n\n" + week.map(riga).join("\n"));
+  $("weekBtn").target = "_blank";
+}
+function group(list){
+  let out = "", cur = "";
+  for (const a of list) {
+    const d = parse(a.data), m = MESI[d.getMonth()] + " " + d.getFullYear();
+    if (m !== cur) { out += '<div class="month">' + m + '</div>'; cur = m; }
+    const q = quando(a.data);
+    out += '<div class="row' + (diff(a.data) === 0 ? " is-today" : "") + '"><div class="d"><div class="n">' + d.getDate() + '</div><div class="w">' + GIORNI[d.getDay()].slice(0,3) + '</div></div><div><div class="t">' + esc(a.titolo) + (q ? '<span class="tag">' + q + '</span>' : '') + '</div><div class="i">' +
+      [a.ora ? "Ore " + esc(a.ora) : "", esc(a.luogo), a.circolare ? circHtml(a.circolare) : ""].filter(Boolean).join(" · ") + '</div>' + (a.classi ? '<div class="icl"><b>Classi:</b> ' + esc(a.classi) + '</div>' : '') + (a.note ? '<div class="i">' + esc(a.note) + '</div>' : '') + (a.ata ? '<div class="ata">' + esc(a.ata) + '</div>' : '') + '</div><div class="acts">' +
+      '<a class="btn small ghost" href="' + esc(wa("Promemoria:\n" + riga(a))) + '" target="_blank" rel="noopener">WhatsApp</a>' + calBtn(a, "small ghost").replace(">Aggiungi al calendario<", ">Calendario<") +
+      (canEdit ? '<button class="btn small ghost" data-edit="' + esc(a.id) + '">Modifica</button><button class="btn small danger" data-del="' + esc(a.id) + '">Elimina</button>' : '') + '</div></div>';
+  }
+  return out;
+}
+
+function renderRub(){
+  $("rub").innerHTML = contatti.map(c => {
+    const v = String(c.info || ""), tel = v.replace(/[^\d+]/g, "");
+    const link = /^https:\/\//.test(v) ? '<a href="' + esc(v) + '" target="_blank" rel="noopener">' + esc(v.replace(/^https:\/\//, "")) + '</a>'
+      : /@/.test(v) ? '<a href="mailto:' + esc(v) + '">' + esc(v) + '</a>'
+      : tel.length >= 6 ? '<a href="tel:' + esc(tel) + '">' + esc(v) + '</a>' : esc(v);
+    return '<div class="card"><div><div class="cn">' + esc(c.nome) + '</div><div class="ci">' + link + '</div></div>' + (canEdit && art ? '<button class="btn small danger" data-cdel="' + esc(c.id) + '">Togli</button>' : '') + '</div>';
+  }).join("");
+  $("cf").hidden = !(canEdit && art);
+}
+const SC = "<" + "/script>";
+function documentFor(list, cont){
+  const json = JSON.stringify(list).replace(/</g, "\\u003c"), cjson = JSON.stringify(cont).replace(/</g, "\\u003c");
+  return '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body>' +
+    '<title>Appuntamenti del personale ATA e altre circolari 2026-2027</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n<link rel="preconnect" href="https://fonts.googleapis.com">\n<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">\n' +
+    '<style id="css">' + document.getElementById("css").textContent + '</style>\n' +
+    '<template id="tpl">' + tpl.innerHTML + '</template>\n<div id="app"></div>\n' +
+    '<script type="application/json" id="data">' + json + SC + '\n<script type="application/json" id="contatti">' + cjson + SC + '\n<script type="application/json" id="meteo">' + JSON.stringify(meteo).replace(/</g, "\\u003c") + SC + '\n<script type="application/json" id="turni">' + JSON.stringify(turni).replace(/</g, "\\u003c") + SC + '\n<script type="application/json" id="settimanali">' + JSON.stringify(settimanali).replace(/</g, "\\u003c") + SC + '\n<script type="application/json" id="santi">' + JSON.stringify(santi).replace(/</g, "\\u003c") + SC + '\n<script id="main">' + $("main").textContent + SC + '</body></html>';
+}
+async function save(list, okMsg, cont = contatti){
+  if (!art || busy) return false;
+  busy = true; $("fSave").disabled = true; $("fMsg").textContent = "Salvataggio…";
+  try { await art.publish(documentFor(list, cont)); items = list; contatti = cont; $("fMsg").textContent = okMsg; render(); return true; }
+  catch (err) {
+    const c = err && err.code;
+    $("fMsg").textContent = c === "conflict" ? "Qualcun altro ha appena salvato: la pagina si aggiorna, poi riprova." : "Non sono riuscito a salvare. Riprova tra poco.";
+    return false;
+  } finally { busy = false; $("fSave").disabled = false; }
+}
+
+document.addEventListener("click", async e => {
+  const cal = e.target.closest("[data-cal]");
+  if (cal) { const a = items.find(x => x.id === cal.dataset.cal); if (!a) return;
+    if (calPref && !(calPref === "phone" && !dl)) { const ok = await addTo(calPref, a); if (!ok) openCal(a); } else openCal(a); return; }
+  const opt = e.target.closest("[data-calopt]");
+  if (opt) { const k = opt.dataset.calopt;
+    if (!calItem) { calPref = k; try { localStorage.setItem("calPref", k); } catch (er) {} updMyCal(); closeCal(); return; }
+    if ($("calRem").checked) { calPref = k; try { localStorage.setItem("calPref", k); } catch (er) {} updMyCal(); }
+    const ok = await addTo(k, calItem);
+    if (ok) closeCal(); else $("calMsg").textContent = "Non sono riuscito a salvarlo nel telefono. Prova con Google o Outlook.";
+    return; }
+  if (e.target.closest("#calClose") || e.target.id === "calBg") { closeCal(); return; }
+  if (e.target.closest("#myCal")) { openCal(null); return; }
+  const cd = e.target.closest("[data-cdel]");
+  if (cd) { if (cd.dataset.sure !== "1") { cd.dataset.sure = "1"; cd.textContent = "Sicuro?"; setTimeout(() => { cd.dataset.sure = ""; cd.textContent = "Togli"; }, 4000); return; }
+    $("cMsg").textContent = "Salvataggio…"; const ok = await save(items, "", contatti.filter(c => c.id !== cd.dataset.cdel)); $("cMsg").textContent = ok ? "Numero tolto." : $("fMsg").textContent; return; }
+  if (e.target.closest("#chatOpen")) { apriChat(); return; }
+  if (e.target.closest("#chatClose") || e.target.id === "chatBg") { $("chatBg").hidden = true; return; }
+  const ch = e.target.closest("[data-chip]"); if (ch) { chiedi(ch.dataset.chip); return; }
+  const tb = e.target.closest("[data-tu]");
+  if (tb) { tuDay = +tb.dataset.tu; renderTurni(); return; }
+  if (e.target.closest("#aplus")) { setBig(!document.documentElement.classList.contains("big")); return; }
+  const ed = e.target.closest("[data-edit]"), del = e.target.closest("[data-del]");
+  if (ed) { const a = items.find(x => x.id === ed.dataset.edit); if (!a) return; editing = a.id;
+    $("fData").value = a.data; $("fOra").value = a.ora || ""; $("fTitolo").value = a.titolo || ""; $("fLuogo").value = a.luogo || ""; $("fCirc").value = a.circolare || ""; $("fNote").value = a.note || ""; $("fClassi").value = a.classi || "";
+    $("formTitle").textContent = "Modifica appuntamento"; $("fCancel").hidden = false; $("admin").scrollIntoView({behavior:"smooth"}); }
+  if (del) {
+    if (del.dataset.sure !== "1") { del.dataset.sure = "1"; del.textContent = "Sicuro? Tocca ancora"; setTimeout(() => { del.dataset.sure = ""; del.textContent = "Elimina"; }, 4000); return; }
+    await save(items.filter(x => x.id !== del.dataset.del), "Appuntamento eliminato.");
+  }
+});
+function resetForm(){ editing = null; $("f").reset(); $("formTitle").textContent = "Aggiungi un appuntamento"; $("fCancel").hidden = true; }
+$("fCancel").addEventListener("click", resetForm);
+$("chatForm").addEventListener("submit", e => { e.preventDefault(); const v = $("chatIn").value; $("chatIn").value = ""; chiedi(v); });
+$("cf").addEventListener("submit", async e => {
+  e.preventDefault();
+  const c = { id: "k" + Date.now().toString(36), nome: $("cNome").value.trim(), info: $("cInfo").value.trim() };
+  if (!c.nome || !c.info) return;
+  $("cMsg").textContent = "Salvataggio…";
+  const ok = await save(items, "", [...contatti, c]);
+  $("cMsg").textContent = ok ? "Numero aggiunto." : $("fMsg").textContent;
+  if (ok) $("cf").reset();
+});
+$("f").addEventListener("submit", async e => {
+  e.preventDefault();
+  const rec = { id: editing || ("a" + Date.now().toString(36)), data: $("fData").value, ora: $("fOra").value, titolo: $("fTitolo").value.trim(), luogo: $("fLuogo").value.trim(), circolare: $("fCirc").value.trim(), note: $("fNote").value.trim(), classi: $("fClassi").value.trim() };
+  if (!rec.classi) delete rec.classi;
+  if (editing) { const old = items.find(x => x.id === editing); if (old) for (const k of ["ata", "tipo", "aggiunto"]) if (old[k]) rec[k] = old[k]; }
+  else { const t = new Date(); rec.aggiunto = t.getFullYear() + "-" + pad(t.getMonth() + 1) + "-" + pad(t.getDate()); }
+  if (!rec.data || !rec.titolo) return;
+  const list = editing ? items.map(x => x.id === editing ? rec : x) : [...items, rec];
+  if (await save(list, "Salvato. Chi apre il link lo vede già.")) resetForm();
+});
+
+{ let seen = false; try { seen = sessionStorage.getItem("splashVisto") === "1"; } catch (e) {}
+  if (location.hash === "#pomeriggi") seen = true;
+  if (!seen) { $("splash").hidden = false; document.body.style.overflow = "hidden"; } }
+document.addEventListener("click", e => { if (e.target.closest("#enter")) closeSplash(); if (e.target.closest("#enterPom")) vaiPomeriggi(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("chatBg").hidden) { $("chatBg").hidden = true; return; } if (e.key === "Escape" && !$("calBg").hidden) { closeCal(); return; } if ((e.key === "Escape" || e.key === "Enter") && !$("splash").hidden) closeSplash(); });
+updMyCal();
+{ let big = false; try { big = localStorage.getItem("testoGrande") === "1"; } catch (e) {} setBig(big); }
+render();
+if (location.hash === "#pomeriggi") setTimeout(() => $("pomSec").scrollIntoView({ block: "start" }), 50);
+(async () => {
+  const user = await window.claude?.use?.("user");
+  canEdit = (await user?.canEdit?.()) ?? false;
+  if (canEdit) art = await window.claude?.use?.("artifact");
+  dl = await window.claude?.use?.("downloads").catch?.(() => null) ?? null;
+  $("admin").hidden = !(canEdit && art);
+  render();
+  ai = await window.claude?.use?.("sample").catch?.(() => null) ?? null;
+  $("chatMode").textContent = ai ? "Rispondo con l'intelligenza artificiale, usando i dati della pagina" : "Risposte veloci dalla pagina";
+})();
+}
+</script>
+
+</body></html>
